@@ -14,7 +14,7 @@ The laptop was not perfectly idle (load 2.5 to 4 at the start of each run), and 
 | Order book environment, 1024 books | 8.1M steps/s on 10 threads, 1.4M on 1 thread, 29x the same logic in plain Python |
 | PPO agent, toy problem with an exact answer | 99.2% of the optimum. A tuned rule with inventory skew also gets 99.2% |
 | PPO agent, full order book | 177 ticks of reward per episode, against 168 for the best inventory-skew rule and 136 for a fixed spread |
-| Multi-process training, book environment | 1.6x on 2 processes, 2.1x on 4 |
+| Multi-process training, book environment | 1.6x on 2 processes, 2.1x on 4, against one process with one thread |
 | Ring all-reduce over TCP against Gloo | About 4 to 10x faster up to 64 KB, about the same at 64 MB on 2 ranks |
 | Gradients on 2 to 4 ranks against 1 | Largest difference 4e-7 on entries up to 0.2 |
 
@@ -37,7 +37,7 @@ uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python torch nu
 
 - The order flow is synthetic. Informed traders pick off stale quotes only mildly.
 - On the toy problem the agent ties a hand-written rule. Its edge shows only on the full order book, and it is about 5%.
-- Training is 2.1x faster on 4 processes; more were not tested. It is one laptop with 4 fast cores, everything over localhost. Not a cluster.
+- The speedup is against a single thread. One process using several threads would narrow the gap. More than 4 processes were not tested. It is one laptop with 4 fast cores, everything over localhost. Not a cluster.
 - AddressSanitizer and ThreadSanitizer do not run on this macOS toolchain, so those checks were not done. UBSan and libc++ hardening were.
 - The ring all-reduce has no authentication and spins while waiting, which costs CPU.
 - The latency comparison with the slow book is not interesting by itself: that one is linear in the number of orders on purpose.

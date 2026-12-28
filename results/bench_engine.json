@@ -1,0 +1,35 @@
+{
+  "benchmark": "engine",
+  "smoke": false,
+  "date": "2026-12-28T15:12:52-0500",
+  "machine": {"cpu": "Apple M4", "macos": "26.6.2", "compiler": "Apple LLVM 17.0.0 (clang-1700.0.13.5)", "load_average_at_start": 2.46},
+  "flow": {
+    "seed": 20261228, "warmup_messages": 100000, "messages": 2000000, "price_range": [0, 16383], "max_orders": 8192,
+    "mix_percent": {"resting_limit": 49.68, "trading_limit": 3.03, "market": 4.00, "cancel": 37.30, "cancel_gone": 0.99, "reduce": 5.00},
+    "resting_orders": {"min": 1884, "median": 1960, "max": 2036},
+    "median_spread_ticks": 2, "mid_range": [7743, 8161], "fills_per_message": 0.185
+  },
+  "throughput_msgs_per_sec": {
+    "book": {"median": 94849288, "min": 93333100, "q1": 93548651, "q3": 95812782, "max": 96586473, "messages": 2000000, "runs": 21},
+    "book_scrambled_ids": {"median": 84699256, "min": 78504618, "q1": 78597815, "q3": 84760279, "max": 85974820, "messages": 2000000, "runs": 21},
+    "book_same_piece_as_naive": {"median": 95461597, "min": 91866029, "q1": 95132393, "q3": 95827510, "max": 96404901, "messages": 100000, "runs": 21},
+    "naive_book": {"median": 410601, "min": 408445, "q1": 409800, "q3": 410750, "max": 411111, "messages": 100000, "runs": 5},
+    "book_over_naive": 232.5
+  },
+  "latency_ns": {
+    "clock_tick": 41.67,
+    "empty_timed_section": 14.4,
+    "calibration": [{"block": 7.2, "averaged": 14.7}, {"block": 29.0, "averaged": 36.6}, {"block": 58.1, "averaged": 65.6}],
+    "single_shot": {"readings": 2000000, "p50": {"ticks": 1, "value": null, "at_most": 83}, "p99": {"ticks": 1, "value": null, "at_most": 83}, "p99_9": {"ticks": 2, "value": 83, "at_most": 125}},
+    "replay_mean": {"replays": 200, "std_error_median": 1.46, "std_error_p99": 1.62, "dropped_over_2us": 143,
+      "all": {"p50": 23.7, "p99": 48.7, "p99_9": 65.0, "messages": 200000},
+      "resting_limit": {"p50": 21.0, "p99": 30.6, "p99_9": 39.6, "messages": 99628},
+      "trading_limit": {"p50": 38.1, "p99": 64.8, "p99_9": 79.4, "messages": 6020},
+      "market": {"p50": 37.5, "p99": 69.2, "p99_9": 84.2, "messages": 7947},
+      "cancel": {"p50": 26.9, "p99": 39.4, "p99_9": 45.2, "messages": 74560},
+      "cancel_gone": {"p50": 24.4, "p99": 30.8, "p99_9": 32.9, "messages": 1980},
+      "reduce": {"p50": 28.3, "p99": 36.5, "p99_9": 39.4, "messages": 9865}
+    }
+  },
+  "clear_ns_per_book": {"10_orders": 29, "40_orders": 100, "160_orders": 343}
+}

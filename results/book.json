@@ -1,0 +1,4431 @@
+{
+ "what": "PPO on the order book environment against tuned rules, reward per held-out episode in ticks",
+ "smoke": false,
+ "date": "2026-12-28T15:20:34",
+ "machine": {
+  "cpu": "Apple M4",
+  "os": "macOS-26.6.2-arm64-arm-64bit",
+  "python": "3.12.14",
+  "torch": "2.16.0",
+  "numpy": "2.6.0"
+ },
+ "settings": {
+  "slots": 512,
+  "config": {
+   "iterations": 200,
+   "epochs": 4,
+   "minibatches": 20,
+   "lr": 0.003,
+   "lam": 0.5,
+   "ent_coef": 0.007
+  },
+  "book": {
+   "T": 200,
+   "n_actions": 6,
+   "size": 2,
+   "cap": 10,
+   "phi": 0.01,
+   "limit_rate": 8.0,
+   "noise_rate": 2.0,
+   "informed_rate": 1.0,
+   "news_rate": 0.5,
+   "cancel_rate": 0.2,
+   "half_spread": 1.0,
+   "depth_decay": 0.25,
+   "news_size": 1.5,
+   "limit_size": 4,
+   "noise_size": 4,
+   "informed_size": 8
+  },
+  "held_out_episodes": 8192,
+  "rule_tuning_episodes": [
+   128,
+   8192
+  ],
+  "rule_seed": 20000,
+  "procs": 4,
+  "tuning_seeds": [
+   1001,
+   1002
+  ]
+ },
+ "rules": {
+  "symmetric": {
+   "bid": 0,
+   "ask": 0,
+   "skew": 0.0
+  },
+  "skewed": {
+   "bid": 0,
+   "ask": 0,
+   "skew": 2.0
+  }
+ },
+ "over_seeds": {
+  "reward": {
+   "sampled": {
+    "mean": 177.0175205690793,
+    "low": 176.52435239519133,
+    "high": 177.51068874296726
+   },
+   "greedy": {
+    "mean": 177.38467576818528,
+    "low": 176.66048209231943,
+    "high": 178.10886944405112
+   },
+   "symmetric": {
+    "mean": 135.6577218373772,
+    "low": 134.6087249916699,
+    "high": 136.70671868308452
+   },
+   "skewed": {
+    "mean": 168.1816802350438,
+    "low": 167.92119688272837,
+    "high": 168.44216358735926
+   }
+  },
+  "gain": {
+   "sampled": {
+    "symmetric": {
+     "mean": 41.35979873170207,
+     "low": 40.26972239587327,
+     "high": 42.44987506753087
+    },
+    "skewed": {
+     "mean": 8.835840334035506,
+     "low": 8.257383719204821,
+     "high": 9.414296948866191
+    }
+   },
+   "greedy": {
+    "symmetric": {
+     "mean": 41.72695393080802,
+     "low": 40.72308849965376,
+     "high": 42.73081936196228
+    },
+    "skewed": {
+     "mean": 9.202995533141465,
+     "low": 8.442690333680495,
+     "high": 9.963300732602434
+    }
+   }
+  }
+ },
+ "seeds": [
+  {
+   "seed": 0,
+   "held_out_seed": 10000,
+   "seconds": 64.24446370798978,
+   "reward": {
+    "sampled": {
+     "mean": 176.54012710964648,
+     "low": 175.62562032006278,
+     "high": 177.45463389923017,
+     "sd": 42.23046219466305
+    },
+    "greedy": {
+     "mean": 176.83963004310255,
+     "low": 175.9165106790413,
+     "high": 177.7627494071638,
+     "sd": 42.628177121457675
+    },
+    "symmetric": {
+     "mean": 135.077047844586,
+     "low": 133.63643685486736,
+     "high": 136.51765883430463,
+     "sd": 66.52511346167547
+    },
+    "skewed": {
+     "mean": 168.17393178104123,
+     "low": 167.3318208132136,
+     "high": 169.01604274886887,
+     "sd": 38.88733883183538
+    }
+   },
+   "gain": {
+    "sampled": {
+     "symmetric": {
+      "mean": 41.46307926506051,
+      "low": 40.34354998754428,
+      "high": 42.582608542576736,
+      "sd": 51.698073068969975
+     },
+     "skewed": {
+      "mean": 8.36619532860525,
+      "low": 7.786937945725884,
+      "high": 8.945452711484617,
+      "sd": 26.749180309314124
+     }
+    },
+    "greedy": {
+     "symmetric": {
+      "mean": 41.76258219851659,
+      "low": 40.64989356734162,
+      "high": 42.87527082969156,
+      "sd": 51.38218295203267
+     },
+     "skewed": {
+      "mean": 8.665698262061333,
+      "low": 8.093311753114438,
+      "high": 9.238084771008229,
+      "sd": 26.43189433051718
+     }
+    }
+   },
+   "curve": [
+    {
+     "samples": 102400,
+     "episode_reward": 15.969672203063965
+    },
+    {
+     "samples": 204800,
+     "episode_reward": 20.94988441467285
+    },
+    {
+     "samples": 307200,
+     "episode_reward": 28.09570121765137
+    },
+    {
+     "samples": 409600,
+     "episode_reward": 40.469696044921875
+    },
+    {
+     "samples": 512000,
+     "episode_reward": 49.97633743286133
+    },
+    {
+     "samples": 614400,
+     "episode_reward": 62.174034118652344
+    },
+    {
+     "samples": 716800,
+     "episode_reward": 73.87186431884766
+    },
+    {
+     "samples": 819200,
+     "episode_reward": 90.79109954833984
+    },
+    {
+     "samples": 921600,
+     "episode_reward": 99.67811584472656
+    },
+    {
+     "samples": 1024000,
+     "episode_reward": 113.93450927734375
+    },
+    {
+     "samples": 1126400,
+     "episode_reward": 122.11272430419922
+    },
+    {
+     "samples": 1228800,
+     "episode_reward": 129.25830078125
+    },
+    {
+     "samples": 1331200,
+     "episode_reward": 134.10409545898438
+    },
+    {
+     "samples": 1433600,
+     "episode_reward": 139.32789611816406
+    },
+    {
+     "samples": 1536000,
+     "episode_reward": 141.42041015625
+    },
+    {
+     "samples": 1638400,
+     "episode_reward": 149.78536987304688
+    },
+    {
+     "samples": 1740800,
+     "episode_reward": 150.700439453125
+    },
+    {
+     "samples": 1843200,
+     "episode_reward": 154.5304718017578
+    },
+    {
+     "samples": 1945600,
+     "episode_reward": 157.01803588867188
+    },
+    {
+     "samples": 2048000,
+     "episode_reward": 157.0092315673828
+    },
+    {
+     "samples": 2150400,
+     "episode_reward": 157.33053588867188
+    },
+    {
+     "samples": 2252800,
+     "episode_reward": 159.53028869628906
+    },
+    {
+     "samples": 2355200,
+     "episode_reward": 158.78909301757812
+    },
+    {
+     "samples": 2457600,
+     "episode_reward": 162.75482177734375
+    },
+    {
+     "samples": 2560000,
+     "episode_reward": 162.08154296875
+    },
+    {
+     "samples": 2662400,
+     "episode_reward": 166.78021240234375
+    },
+    {
+     "samples": 2764800,
+     "episode_reward": 165.40499877929688
+    },
+    {
+     "samples": 2867200,
+     "episode_reward": 166.34922790527344
+    },
+    {
+     "samples": 2969600,
+     "episode_reward": 163.62281799316406
+    },
+    {
+     "samples": 3072000,
+     "episode_reward": 169.131591796875
+    },
+    {
+     "samples": 3174400,
+     "episode_reward": 169.54769897460938
+    },
+    {
+     "samples": 3276800,
+     "episode_reward": 168.91111755371094
+    },
+    {
+     "samples": 3379200,
+     "episode_reward": 171.61614990234375
+    },
+    {
+     "samples": 3481600,
+     "episode_reward": 167.76219177246094
+    },
+    {
+     "samples": 3584000,
+     "episode_reward": 170.2720184326172
+    },
+    {
+     "samples": 3686400,
+     "episode_reward": 172.90171813964844
+    },
+    {
+     "samples": 3788800,
+     "episode_reward": 171.83804321289062
+    },
+    {
+     "samples": 3891200,
+     "episode_reward": 168.37843322753906
+    },
+    {
+     "samples": 3993600,
+     "episode_reward": 171.7504425048828
+    },
+    {
+     "samples": 4096000,
+     "episode_reward": 168.36514282226562
+    },
+    {
+     "samples": 4198400,
+     "episode_reward": 169.84889221191406
+    },
+    {
+     "samples": 4300800,
+     "episode_reward": 173.42974853515625
+    },
+    {
+     "samples": 4403200,
+     "episode_reward": 172.80917358398438
+    },
+    {
+     "samples": 4505600,
+     "episode_reward": 170.94325256347656
+    },
+    {
+     "samples": 4608000,
+     "episode_reward": 173.01763916015625
+    },
+    {
+     "samples": 4710400,
+     "episode_reward": 172.32830810546875
+    },
+    {
+     "samples": 4812800,
+     "episode_reward": 173.8032684326172
+    },
+    {
+     "samples": 4915200,
+     "episode_reward": 173.13571166992188
+    },
+    {
+     "samples": 5017600,
+     "episode_reward": 173.338623046875
+    },
+    {
+     "samples": 5120000,
+     "episode_reward": 175.2433319091797
+    },
+    {
+     "samples": 5222400,
+     "episode_reward": 172.14645385742188
+    },
+    {
+     "samples": 5324800,
+     "episode_reward": 177.77842712402344
+    },
+    {
+     "samples": 5427200,
+     "episode_reward": 173.4735565185547
+    },
+    {
+     "samples": 5529600,
+     "episode_reward": 174.8096160888672
+    },
+    {
+     "samples": 5632000,
+     "episode_reward": 176.91571044921875
+    },
+    {
+     "samples": 5734400,
+     "episode_reward": 175.4590301513672
+    },
+    {
+     "samples": 5836800,
+     "episode_reward": 173.1290740966797
+    },
+    {
+     "samples": 5939200,
+     "episode_reward": 176.17282104492188
+    },
+    {
+     "samples": 6041600,
+     "episode_reward": 175.91778564453125
+    },
+    {
+     "samples": 6144000,
+     "episode_reward": 172.80738830566406
+    },
+    {
+     "samples": 6246400,
+     "episode_reward": 173.84585571289062
+    },
+    {
+     "samples": 6348800,
+     "episode_reward": 175.5887451171875
+    },
+    {
+     "samples": 6451200,
+     "episode_reward": 172.14752197265625
+    },
+    {
+     "samples": 6553600,
+     "episode_reward": 175.7100067138672
+    },
+    {
+     "samples": 6656000,
+     "episode_reward": 174.225341796875
+    },
+    {
+     "samples": 6758400,
+     "episode_reward": 171.58595275878906
+    },
+    {
+     "samples": 6860800,
+     "episode_reward": 173.92454528808594
+    },
+    {
+     "samples": 6963200,
+     "episode_reward": 174.2115936279297
+    },
+    {
+     "samples": 7065600,
+     "episode_reward": 177.65676879882812
+    },
+    {
+     "samples": 7168000,
+     "episode_reward": 174.26539611816406
+    },
+    {
+     "samples": 7270400,
+     "episode_reward": 174.0515594482422
+    },
+    {
+     "samples": 7372800,
+     "episode_reward": 171.8333740234375
+    },
+    {
+     "samples": 7475200,
+     "episode_reward": 175.2939910888672
+    },
+    {
+     "samples": 7577600,
+     "episode_reward": 171.49810791015625
+    },
+    {
+     "samples": 7680000,
+     "episode_reward": 175.5902862548828
+    },
+    {
+     "samples": 7782400,
+     "episode_reward": 175.72377014160156
+    },
+    {
+     "samples": 7884800,
+     "episode_reward": 173.2299041748047
+    },
+    {
+     "samples": 7987200,
+     "episode_reward": 170.807861328125
+    },
+    {
+     "samples": 8089600,
+     "episode_reward": 178.1837921142578
+    },
+    {
+     "samples": 8192000,
+     "episode_reward": 174.7384033203125
+    },
+    {
+     "samples": 8294400,
+     "episode_reward": 175.13560485839844
+    },
+    {
+     "samples": 8396800,
+     "episode_reward": 181.67562866210938
+    },
+    {
+     "samples": 8499200,
+     "episode_reward": 177.88523864746094
+    },
+    {
+     "samples": 8601600,
+     "episode_reward": 174.19947814941406
+    },
+    {
+     "samples": 8704000,
+     "episode_reward": 177.26718139648438
+    },
+    {
+     "samples": 8806400,
+     "episode_reward": 177.1895751953125
+    },
+    {
+     "samples": 8908800,
+     "episode_reward": 171.93186950683594
+    },
+    {
+     "samples": 9011200,
+     "episode_reward": 177.4153289794922
+    },
+    {
+     "samples": 9113600,
+     "episode_reward": 177.16917419433594
+    },
+    {
+     "samples": 9216000,
+     "episode_reward": 174.49264526367188
+    },
+    {
+     "samples": 9318400,
+     "episode_reward": 174.2153778076172
+    },
+    {
+     "samples": 9420800,
+     "episode_reward": 173.30447387695312
+    },
+    {
+     "samples": 9523200,
+     "episode_reward": 175.14385986328125
+    },
+    {
+     "samples": 9625600,
+     "episode_reward": 175.44186401367188
+    },
+    {
+     "samples": 9728000,
+     "episode_reward": 175.24429321289062
+    },
+    {
+     "samples": 9830400,
+     "episode_reward": 174.71627807617188
+    },
+    {
+     "samples": 9932800,
+     "episode_reward": 177.558837890625
+    },
+    {
+     "samples": 10035200,
+     "episode_reward": 175.64552307128906
+    },
+    {
+     "samples": 10137600,
+     "episode_reward": 175.75006103515625
+    },
+    {
+     "samples": 10240000,
+     "episode_reward": 178.76744079589844
+    },
+    {
+     "samples": 10342400,
+     "episode_reward": 174.42662048339844
+    },
+    {
+     "samples": 10444800,
+     "episode_reward": 172.90496826171875
+    },
+    {
+     "samples": 10547200,
+     "episode_reward": 177.5780029296875
+    },
+    {
+     "samples": 10649600,
+     "episode_reward": 175.73374938964844
+    },
+    {
+     "samples": 10752000,
+     "episode_reward": 175.45159912109375
+    },
+    {
+     "samples": 10854400,
+     "episode_reward": 175.8203887939453
+    },
+    {
+     "samples": 10956800,
+     "episode_reward": 174.09886169433594
+    },
+    {
+     "samples": 11059200,
+     "episode_reward": 174.9080352783203
+    },
+    {
+     "samples": 11161600,
+     "episode_reward": 174.35983276367188
+    },
+    {
+     "samples": 11264000,
+     "episode_reward": 177.4066925048828
+    },
+    {
+     "samples": 11366400,
+     "episode_reward": 175.838623046875
+    },
+    {
+     "samples": 11468800,
+     "episode_reward": 176.36021423339844
+    },
+    {
+     "samples": 11571200,
+     "episode_reward": 175.96115112304688
+    },
+    {
+     "samples": 11673600,
+     "episode_reward": 174.7469940185547
+    },
+    {
+     "samples": 11776000,
+     "episode_reward": 177.72572326660156
+    },
+    {
+     "samples": 11878400,
+     "episode_reward": 171.94387817382812
+    },
+    {
+     "samples": 11980800,
+     "episode_reward": 177.7312469482422
+    },
+    {
+     "samples": 12083200,
+     "episode_reward": 174.0587158203125
+    },
+    {
+     "samples": 12185600,
+     "episode_reward": 174.61561584472656
+    },
+    {
+     "samples": 12288000,
+     "episode_reward": 176.3457489013672
+    },
+    {
+     "samples": 12390400,
+     "episode_reward": 172.60279846191406
+    },
+    {
+     "samples": 12492800,
+     "episode_reward": 174.35757446289062
+    },
+    {
+     "samples": 12595200,
+     "episode_reward": 176.3782958984375
+    },
+    {
+     "samples": 12697600,
+     "episode_reward": 175.68731689453125
+    },
+    {
+     "samples": 12800000,
+     "episode_reward": 171.9869842529297
+    },
+    {
+     "samples": 12902400,
+     "episode_reward": 175.99490356445312
+    },
+    {
+     "samples": 13004800,
+     "episode_reward": 176.1123504638672
+    },
+    {
+     "samples": 13107200,
+     "episode_reward": 176.79684448242188
+    },
+    {
+     "samples": 13209600,
+     "episode_reward": 175.19053649902344
+    },
+    {
+     "samples": 13312000,
+     "episode_reward": 174.3851318359375
+    },
+    {
+     "samples": 13414400,
+     "episode_reward": 177.7678985595703
+    },
+    {
+     "samples": 13516800,
+     "episode_reward": 176.4466552734375
+    },
+    {
+     "samples": 13619200,
+     "episode_reward": 177.40234375
+    },
+    {
+     "samples": 13721600,
+     "episode_reward": 172.47312927246094
+    },
+    {
+     "samples": 13824000,
+     "episode_reward": 174.09262084960938
+    },
+    {
+     "samples": 13926400,
+     "episode_reward": 175.7564239501953
+    },
+    {
+     "samples": 14028800,
+     "episode_reward": 175.3347930908203
+    },
+    {
+     "samples": 14131200,
+     "episode_reward": 175.01324462890625
+    },
+    {
+     "samples": 14233600,
+     "episode_reward": 172.58258056640625
+    },
+    {
+     "samples": 14336000,
+     "episode_reward": 173.21881103515625
+    },
+    {
+     "samples": 14438400,
+     "episode_reward": 176.43238830566406
+    },
+    {
+     "samples": 14540800,
+     "episode_reward": 178.0010223388672
+    },
+    {
+     "samples": 14643200,
+     "episode_reward": 178.25506591796875
+    },
+    {
+     "samples": 14745600,
+     "episode_reward": 175.2624969482422
+    },
+    {
+     "samples": 14848000,
+     "episode_reward": 173.444580078125
+    },
+    {
+     "samples": 14950400,
+     "episode_reward": 176.9314727783203
+    },
+    {
+     "samples": 15052800,
+     "episode_reward": 175.4750518798828
+    },
+    {
+     "samples": 15155200,
+     "episode_reward": 175.52426147460938
+    },
+    {
+     "samples": 15257600,
+     "episode_reward": 177.55673217773438
+    },
+    {
+     "samples": 15360000,
+     "episode_reward": 175.74459838867188
+    },
+    {
+     "samples": 15462400,
+     "episode_reward": 174.6714630126953
+    },
+    {
+     "samples": 15564800,
+     "episode_reward": 175.0280303955078
+    },
+    {
+     "samples": 15667200,
+     "episode_reward": 175.36428833007812
+    },
+    {
+     "samples": 15769600,
+     "episode_reward": 176.22035217285156
+    },
+    {
+     "samples": 15872000,
+     "episode_reward": 174.53683471679688
+    },
+    {
+     "samples": 15974400,
+     "episode_reward": 173.2484588623047
+    },
+    {
+     "samples": 16076800,
+     "episode_reward": 174.36871337890625
+    },
+    {
+     "samples": 16179200,
+     "episode_reward": 177.2855682373047
+    },
+    {
+     "samples": 16281600,
+     "episode_reward": 174.0919952392578
+    },
+    {
+     "samples": 16384000,
+     "episode_reward": 176.01739501953125
+    },
+    {
+     "samples": 16486400,
+     "episode_reward": 177.89956665039062
+    },
+    {
+     "samples": 16588800,
+     "episode_reward": 174.02064514160156
+    },
+    {
+     "samples": 16691200,
+     "episode_reward": 176.9021453857422
+    },
+    {
+     "samples": 16793600,
+     "episode_reward": 177.63206481933594
+    },
+    {
+     "samples": 16896000,
+     "episode_reward": 174.75741577148438
+    },
+    {
+     "samples": 16998400,
+     "episode_reward": 176.32229614257812
+    },
+    {
+     "samples": 17100800,
+     "episode_reward": 175.22796630859375
+    },
+    {
+     "samples": 17203200,
+     "episode_reward": 178.13682556152344
+    },
+    {
+     "samples": 17305600,
+     "episode_reward": 174.50611877441406
+    },
+    {
+     "samples": 17408000,
+     "episode_reward": 176.12635803222656
+    },
+    {
+     "samples": 17510400,
+     "episode_reward": 175.8939971923828
+    },
+    {
+     "samples": 17612800,
+     "episode_reward": 175.55706787109375
+    },
+    {
+     "samples": 17715200,
+     "episode_reward": 172.44192504882812
+    },
+    {
+     "samples": 17817600,
+     "episode_reward": 174.67262268066406
+    },
+    {
+     "samples": 17920000,
+     "episode_reward": 175.53646850585938
+    },
+    {
+     "samples": 18022400,
+     "episode_reward": 175.2861328125
+    },
+    {
+     "samples": 18124800,
+     "episode_reward": 175.55650329589844
+    },
+    {
+     "samples": 18227200,
+     "episode_reward": 176.29605102539062
+    },
+    {
+     "samples": 18329600,
+     "episode_reward": 177.28598022460938
+    },
+    {
+     "samples": 18432000,
+     "episode_reward": 177.62513732910156
+    },
+    {
+     "samples": 18534400,
+     "episode_reward": 177.8716583251953
+    },
+    {
+     "samples": 18636800,
+     "episode_reward": 178.0738067626953
+    },
+    {
+     "samples": 18739200,
+     "episode_reward": 172.20350646972656
+    },
+    {
+     "samples": 18841600,
+     "episode_reward": 176.21774291992188
+    },
+    {
+     "samples": 18944000,
+     "episode_reward": 174.519287109375
+    },
+    {
+     "samples": 19046400,
+     "episode_reward": 177.44216918945312
+    },
+    {
+     "samples": 19148800,
+     "episode_reward": 175.00180053710938
+    },
+    {
+     "samples": 19251200,
+     "episode_reward": 177.80966186523438
+    },
+    {
+     "samples": 19353600,
+     "episode_reward": 176.83026123046875
+    },
+    {
+     "samples": 19456000,
+     "episode_reward": 176.79241943359375
+    },
+    {
+     "samples": 19558400,
+     "episode_reward": 178.0011444091797
+    },
+    {
+     "samples": 19660800,
+     "episode_reward": 175.35316467285156
+    },
+    {
+     "samples": 19763200,
+     "episode_reward": 175.8582763671875
+    },
+    {
+     "samples": 19865600,
+     "episode_reward": 180.9393310546875
+    },
+    {
+     "samples": 19968000,
+     "episode_reward": 172.81288146972656
+    },
+    {
+     "samples": 20070400,
+     "episode_reward": 173.8152313232422
+    },
+    {
+     "samples": 20172800,
+     "episode_reward": 177.4053497314453
+    },
+    {
+     "samples": 20275200,
+     "episode_reward": 176.52630615234375
+    },
+    {
+     "samples": 20377600,
+     "episode_reward": 177.57945251464844
+    },
+    {
+     "samples": 20480000,
+     "episode_reward": 175.4077911376953
+    }
+   ]
+  },
+  {
+   "seed": 1,
+   "held_out_seed": 10001,
+   "seconds": 65.27222958300263,
+   "reward": {
+    "sampled": {
+     "mean": 177.13667709829,
+     "low": 176.24281030212018,
+     "high": 178.0305438944598,
+     "sd": 41.277340280762445
+    },
+    "greedy": {
+     "mean": 177.37044048737152,
+     "low": 176.48425706469195,
+     "high": 178.2566239100511,
+     "sd": 40.92253437073169
+    },
+    "symmetric": {
+     "mean": 134.77783726621072,
+     "low": 133.3549676881876,
+     "high": 136.20070684423385,
+     "sd": 65.70584341970181
+    },
+    "skewed": {
+     "mean": 167.82421069002754,
+     "low": 166.98943563776717,
+     "high": 168.6589857422879,
+     "sd": 38.548577973463686
+    }
+   },
+   "gain": {
+    "sampled": {
+     "symmetric": {
+      "mean": 42.3588398320793,
+      "low": 41.235383440635744,
+      "high": 43.48229622352285,
+      "sd": 51.87942091474961
+     },
+     "skewed": {
+      "mean": 9.312466408262452,
+      "low": 8.748930660129355,
+      "high": 9.876002156395549,
+      "sd": 26.023180339327126
+     }
+    },
+    "greedy": {
+     "symmetric": {
+      "mean": 42.59260322116083,
+      "low": 41.47107907644063,
+      "high": 43.714127365881026,
+      "sd": 51.79019284872459
+     },
+     "skewed": {
+      "mean": 9.546229797343987,
+      "low": 8.984087504961247,
+      "high": 10.108372089726727,
+      "sd": 25.958832779466842
+     }
+    }
+   },
+   "curve": [
+    {
+     "samples": 102400,
+     "episode_reward": 13.613335609436037
+    },
+    {
+     "samples": 204800,
+     "episode_reward": 16.69952964782715
+    },
+    {
+     "samples": 307200,
+     "episode_reward": 29.523271560668945
+    },
+    {
+     "samples": 409600,
+     "episode_reward": 36.563690185546875
+    },
+    {
+     "samples": 512000,
+     "episode_reward": 42.53494644165039
+    },
+    {
+     "samples": 614400,
+     "episode_reward": 59.422637939453125
+    },
+    {
+     "samples": 716800,
+     "episode_reward": 75.31288146972656
+    },
+    {
+     "samples": 819200,
+     "episode_reward": 87.07230377197266
+    },
+    {
+     "samples": 921600,
+     "episode_reward": 99.45279693603516
+    },
+    {
+     "samples": 1024000,
+     "episode_reward": 113.98816680908203
+    },
+    {
+     "samples": 1126400,
+     "episode_reward": 121.43152618408205
+    },
+    {
+     "samples": 1228800,
+     "episode_reward": 127.36140441894533
+    },
+    {
+     "samples": 1331200,
+     "episode_reward": 132.5242156982422
+    },
+    {
+     "samples": 1433600,
+     "episode_reward": 142.14027404785156
+    },
+    {
+     "samples": 1536000,
+     "episode_reward": 142.34124755859375
+    },
+    {
+     "samples": 1638400,
+     "episode_reward": 147.36985778808594
+    },
+    {
+     "samples": 1740800,
+     "episode_reward": 150.93406677246094
+    },
+    {
+     "samples": 1843200,
+     "episode_reward": 154.16909790039062
+    },
+    {
+     "samples": 1945600,
+     "episode_reward": 158.187255859375
+    },
+    {
+     "samples": 2048000,
+     "episode_reward": 161.15093994140625
+    },
+    {
+     "samples": 2150400,
+     "episode_reward": 160.7252197265625
+    },
+    {
+     "samples": 2252800,
+     "episode_reward": 161.51393127441406
+    },
+    {
+     "samples": 2355200,
+     "episode_reward": 163.41685485839844
+    },
+    {
+     "samples": 2457600,
+     "episode_reward": 167.95216369628906
+    },
+    {
+     "samples": 2560000,
+     "episode_reward": 163.17681884765625
+    },
+    {
+     "samples": 2662400,
+     "episode_reward": 170.35667419433594
+    },
+    {
+     "samples": 2764800,
+     "episode_reward": 165.94015502929688
+    },
+    {
+     "samples": 2867200,
+     "episode_reward": 168.8909912109375
+    },
+    {
+     "samples": 2969600,
+     "episode_reward": 169.40977478027344
+    },
+    {
+     "samples": 3072000,
+     "episode_reward": 169.58448791503906
+    },
+    {
+     "samples": 3174400,
+     "episode_reward": 168.97747802734375
+    },
+    {
+     "samples": 3276800,
+     "episode_reward": 168.26858520507812
+    },
+    {
+     "samples": 3379200,
+     "episode_reward": 166.97032165527344
+    },
+    {
+     "samples": 3481600,
+     "episode_reward": 170.23764038085938
+    },
+    {
+     "samples": 3584000,
+     "episode_reward": 166.9173126220703
+    },
+    {
+     "samples": 3686400,
+     "episode_reward": 172.8943634033203
+    },
+    {
+     "samples": 3788800,
+     "episode_reward": 170.0025634765625
+    },
+    {
+     "samples": 3891200,
+     "episode_reward": 170.97235107421875
+    },
+    {
+     "samples": 3993600,
+     "episode_reward": 172.40274047851562
+    },
+    {
+     "samples": 4096000,
+     "episode_reward": 173.32960510253906
+    },
+    {
+     "samples": 4198400,
+     "episode_reward": 175.17774963378906
+    },
+    {
+     "samples": 4300800,
+     "episode_reward": 174.2627410888672
+    },
+    {
+     "samples": 4403200,
+     "episode_reward": 176.1714630126953
+    },
+    {
+     "samples": 4505600,
+     "episode_reward": 173.5840301513672
+    },
+    {
+     "samples": 4608000,
+     "episode_reward": 171.67308044433594
+    },
+    {
+     "samples": 4710400,
+     "episode_reward": 173.81069946289062
+    },
+    {
+     "samples": 4812800,
+     "episode_reward": 174.13917541503906
+    },
+    {
+     "samples": 4915200,
+     "episode_reward": 172.08145141601562
+    },
+    {
+     "samples": 5017600,
+     "episode_reward": 173.50985717773438
+    },
+    {
+     "samples": 5120000,
+     "episode_reward": 173.45562744140625
+    },
+    {
+     "samples": 5222400,
+     "episode_reward": 171.53079223632812
+    },
+    {
+     "samples": 5324800,
+     "episode_reward": 170.95010375976562
+    },
+    {
+     "samples": 5427200,
+     "episode_reward": 175.64088439941406
+    },
+    {
+     "samples": 5529600,
+     "episode_reward": 174.26885986328125
+    },
+    {
+     "samples": 5632000,
+     "episode_reward": 174.81570434570312
+    },
+    {
+     "samples": 5734400,
+     "episode_reward": 174.44996643066406
+    },
+    {
+     "samples": 5836800,
+     "episode_reward": 176.8838348388672
+    },
+    {
+     "samples": 5939200,
+     "episode_reward": 176.5336456298828
+    },
+    {
+     "samples": 6041600,
+     "episode_reward": 175.15711975097656
+    },
+    {
+     "samples": 6144000,
+     "episode_reward": 175.057373046875
+    },
+    {
+     "samples": 6246400,
+     "episode_reward": 175.87750244140625
+    },
+    {
+     "samples": 6348800,
+     "episode_reward": 174.1736297607422
+    },
+    {
+     "samples": 6451200,
+     "episode_reward": 173.48670959472656
+    },
+    {
+     "samples": 6553600,
+     "episode_reward": 177.59942626953125
+    },
+    {
+     "samples": 6656000,
+     "episode_reward": 175.09268188476562
+    },
+    {
+     "samples": 6758400,
+     "episode_reward": 174.85128784179688
+    },
+    {
+     "samples": 6860800,
+     "episode_reward": 178.1692352294922
+    },
+    {
+     "samples": 6963200,
+     "episode_reward": 176.80572509765625
+    },
+    {
+     "samples": 7065600,
+     "episode_reward": 173.33743286132812
+    },
+    {
+     "samples": 7168000,
+     "episode_reward": 174.172119140625
+    },
+    {
+     "samples": 7270400,
+     "episode_reward": 177.04835510253906
+    },
+    {
+     "samples": 7372800,
+     "episode_reward": 176.4935302734375
+    },
+    {
+     "samples": 7475200,
+     "episode_reward": 175.36231994628906
+    },
+    {
+     "samples": 7577600,
+     "episode_reward": 176.4461212158203
+    },
+    {
+     "samples": 7680000,
+     "episode_reward": 176.3653564453125
+    },
+    {
+     "samples": 7782400,
+     "episode_reward": 176.1727752685547
+    },
+    {
+     "samples": 7884800,
+     "episode_reward": 177.35667419433594
+    },
+    {
+     "samples": 7987200,
+     "episode_reward": 175.14395141601562
+    },
+    {
+     "samples": 8089600,
+     "episode_reward": 174.51129150390625
+    },
+    {
+     "samples": 8192000,
+     "episode_reward": 175.6632843017578
+    },
+    {
+     "samples": 8294400,
+     "episode_reward": 177.41050720214844
+    },
+    {
+     "samples": 8396800,
+     "episode_reward": 174.59521484375
+    },
+    {
+     "samples": 8499200,
+     "episode_reward": 177.09751892089844
+    },
+    {
+     "samples": 8601600,
+     "episode_reward": 176.05007934570312
+    },
+    {
+     "samples": 8704000,
+     "episode_reward": 176.04409790039062
+    },
+    {
+     "samples": 8806400,
+     "episode_reward": 175.0950164794922
+    },
+    {
+     "samples": 8908800,
+     "episode_reward": 178.78392028808594
+    },
+    {
+     "samples": 9011200,
+     "episode_reward": 176.87277221679688
+    },
+    {
+     "samples": 9113600,
+     "episode_reward": 175.7577362060547
+    },
+    {
+     "samples": 9216000,
+     "episode_reward": 176.21629333496094
+    },
+    {
+     "samples": 9318400,
+     "episode_reward": 176.6493682861328
+    },
+    {
+     "samples": 9420800,
+     "episode_reward": 176.27560424804688
+    },
+    {
+     "samples": 9523200,
+     "episode_reward": 175.92298889160156
+    },
+    {
+     "samples": 9625600,
+     "episode_reward": 175.1448211669922
+    },
+    {
+     "samples": 9728000,
+     "episode_reward": 176.48446655273438
+    },
+    {
+     "samples": 9830400,
+     "episode_reward": 174.9429931640625
+    },
+    {
+     "samples": 9932800,
+     "episode_reward": 176.3754119873047
+    },
+    {
+     "samples": 10035200,
+     "episode_reward": 175.64454650878906
+    },
+    {
+     "samples": 10137600,
+     "episode_reward": 175.0636749267578
+    },
+    {
+     "samples": 10240000,
+     "episode_reward": 173.9542236328125
+    },
+    {
+     "samples": 10342400,
+     "episode_reward": 174.48806762695312
+    },
+    {
+     "samples": 10444800,
+     "episode_reward": 174.1382293701172
+    },
+    {
+     "samples": 10547200,
+     "episode_reward": 174.71527099609375
+    },
+    {
+     "samples": 10649600,
+     "episode_reward": 175.18931579589844
+    },
+    {
+     "samples": 10752000,
+     "episode_reward": 177.687744140625
+    },
+    {
+     "samples": 10854400,
+     "episode_reward": 176.66226196289062
+    },
+    {
+     "samples": 10956800,
+     "episode_reward": 177.26104736328125
+    },
+    {
+     "samples": 11059200,
+     "episode_reward": 176.10472106933594
+    },
+    {
+     "samples": 11161600,
+     "episode_reward": 174.1709747314453
+    },
+    {
+     "samples": 11264000,
+     "episode_reward": 176.08984375
+    },
+    {
+     "samples": 11366400,
+     "episode_reward": 178.30032348632812
+    },
+    {
+     "samples": 11468800,
+     "episode_reward": 178.23663330078125
+    },
+    {
+     "samples": 11571200,
+     "episode_reward": 174.96627807617188
+    },
+    {
+     "samples": 11673600,
+     "episode_reward": 172.79396057128906
+    },
+    {
+     "samples": 11776000,
+     "episode_reward": 173.72450256347656
+    },
+    {
+     "samples": 11878400,
+     "episode_reward": 174.7643280029297
+    },
+    {
+     "samples": 11980800,
+     "episode_reward": 176.32322692871094
+    },
+    {
+     "samples": 12083200,
+     "episode_reward": 175.34942626953125
+    },
+    {
+     "samples": 12185600,
+     "episode_reward": 173.90643310546875
+    },
+    {
+     "samples": 12288000,
+     "episode_reward": 180.02549743652344
+    },
+    {
+     "samples": 12390400,
+     "episode_reward": 177.57730102539062
+    },
+    {
+     "samples": 12492800,
+     "episode_reward": 177.64987182617188
+    },
+    {
+     "samples": 12595200,
+     "episode_reward": 177.54441833496094
+    },
+    {
+     "samples": 12697600,
+     "episode_reward": 175.43736267089844
+    },
+    {
+     "samples": 12800000,
+     "episode_reward": 174.74696350097656
+    },
+    {
+     "samples": 12902400,
+     "episode_reward": 176.2169189453125
+    },
+    {
+     "samples": 13004800,
+     "episode_reward": 179.59799194335938
+    },
+    {
+     "samples": 13107200,
+     "episode_reward": 174.46322631835938
+    },
+    {
+     "samples": 13209600,
+     "episode_reward": 174.72210693359375
+    },
+    {
+     "samples": 13312000,
+     "episode_reward": 173.10348510742188
+    },
+    {
+     "samples": 13414400,
+     "episode_reward": 176.30172729492188
+    },
+    {
+     "samples": 13516800,
+     "episode_reward": 178.7593536376953
+    },
+    {
+     "samples": 13619200,
+     "episode_reward": 180.8790740966797
+    },
+    {
+     "samples": 13721600,
+     "episode_reward": 175.94256591796875
+    },
+    {
+     "samples": 13824000,
+     "episode_reward": 174.7216339111328
+    },
+    {
+     "samples": 13926400,
+     "episode_reward": 175.94082641601562
+    },
+    {
+     "samples": 14028800,
+     "episode_reward": 179.35177612304688
+    },
+    {
+     "samples": 14131200,
+     "episode_reward": 173.14674377441406
+    },
+    {
+     "samples": 14233600,
+     "episode_reward": 176.6992950439453
+    },
+    {
+     "samples": 14336000,
+     "episode_reward": 174.80633544921875
+    },
+    {
+     "samples": 14438400,
+     "episode_reward": 176.4363250732422
+    },
+    {
+     "samples": 14540800,
+     "episode_reward": 177.31175231933594
+    },
+    {
+     "samples": 14643200,
+     "episode_reward": 174.92691040039062
+    },
+    {
+     "samples": 14745600,
+     "episode_reward": 173.81092834472656
+    },
+    {
+     "samples": 14848000,
+     "episode_reward": 176.88278198242188
+    },
+    {
+     "samples": 14950400,
+     "episode_reward": 175.59007263183594
+    },
+    {
+     "samples": 15052800,
+     "episode_reward": 175.1982421875
+    },
+    {
+     "samples": 15155200,
+     "episode_reward": 175.392578125
+    },
+    {
+     "samples": 15257600,
+     "episode_reward": 177.98329162597656
+    },
+    {
+     "samples": 15360000,
+     "episode_reward": 178.8641815185547
+    },
+    {
+     "samples": 15462400,
+     "episode_reward": 177.2509002685547
+    },
+    {
+     "samples": 15564800,
+     "episode_reward": 177.9792938232422
+    },
+    {
+     "samples": 15667200,
+     "episode_reward": 179.2924346923828
+    },
+    {
+     "samples": 15769600,
+     "episode_reward": 176.89088439941406
+    },
+    {
+     "samples": 15872000,
+     "episode_reward": 177.45181274414062
+    },
+    {
+     "samples": 15974400,
+     "episode_reward": 180.0544891357422
+    },
+    {
+     "samples": 16076800,
+     "episode_reward": 175.2320556640625
+    },
+    {
+     "samples": 16179200,
+     "episode_reward": 175.3653564453125
+    },
+    {
+     "samples": 16281600,
+     "episode_reward": 177.87257385253906
+    },
+    {
+     "samples": 16384000,
+     "episode_reward": 177.9701690673828
+    },
+    {
+     "samples": 16486400,
+     "episode_reward": 175.93431091308594
+    },
+    {
+     "samples": 16588800,
+     "episode_reward": 179.7305908203125
+    },
+    {
+     "samples": 16691200,
+     "episode_reward": 176.21185302734375
+    },
+    {
+     "samples": 16793600,
+     "episode_reward": 175.61599731445312
+    },
+    {
+     "samples": 16896000,
+     "episode_reward": 176.44033813476562
+    },
+    {
+     "samples": 16998400,
+     "episode_reward": 175.18006896972656
+    },
+    {
+     "samples": 17100800,
+     "episode_reward": 173.4627685546875
+    },
+    {
+     "samples": 17203200,
+     "episode_reward": 177.4002685546875
+    },
+    {
+     "samples": 17305600,
+     "episode_reward": 178.98146057128906
+    },
+    {
+     "samples": 17408000,
+     "episode_reward": 179.48312377929688
+    },
+    {
+     "samples": 17510400,
+     "episode_reward": 177.14813232421875
+    },
+    {
+     "samples": 17612800,
+     "episode_reward": 177.0902099609375
+    },
+    {
+     "samples": 17715200,
+     "episode_reward": 176.62159729003906
+    },
+    {
+     "samples": 17817600,
+     "episode_reward": 176.20895385742188
+    },
+    {
+     "samples": 17920000,
+     "episode_reward": 177.2522430419922
+    },
+    {
+     "samples": 18022400,
+     "episode_reward": 178.2631378173828
+    },
+    {
+     "samples": 18124800,
+     "episode_reward": 176.37869262695312
+    },
+    {
+     "samples": 18227200,
+     "episode_reward": 177.6306915283203
+    },
+    {
+     "samples": 18329600,
+     "episode_reward": 178.6751708984375
+    },
+    {
+     "samples": 18432000,
+     "episode_reward": 179.12562561035156
+    },
+    {
+     "samples": 18534400,
+     "episode_reward": 177.53775024414062
+    },
+    {
+     "samples": 18636800,
+     "episode_reward": 176.619140625
+    },
+    {
+     "samples": 18739200,
+     "episode_reward": 180.53916931152344
+    },
+    {
+     "samples": 18841600,
+     "episode_reward": 178.25123596191406
+    },
+    {
+     "samples": 18944000,
+     "episode_reward": 178.0780487060547
+    },
+    {
+     "samples": 19046400,
+     "episode_reward": 176.8966064453125
+    },
+    {
+     "samples": 19148800,
+     "episode_reward": 179.946044921875
+    },
+    {
+     "samples": 19251200,
+     "episode_reward": 177.2757568359375
+    },
+    {
+     "samples": 19353600,
+     "episode_reward": 175.659423828125
+    },
+    {
+     "samples": 19456000,
+     "episode_reward": 176.8614501953125
+    },
+    {
+     "samples": 19558400,
+     "episode_reward": 175.0231475830078
+    },
+    {
+     "samples": 19660800,
+     "episode_reward": 175.42904663085938
+    },
+    {
+     "samples": 19763200,
+     "episode_reward": 179.0530548095703
+    },
+    {
+     "samples": 19865600,
+     "episode_reward": 179.64295959472656
+    },
+    {
+     "samples": 19968000,
+     "episode_reward": 176.2962188720703
+    },
+    {
+     "samples": 20070400,
+     "episode_reward": 174.97447204589844
+    },
+    {
+     "samples": 20172800,
+     "episode_reward": 173.5640411376953
+    },
+    {
+     "samples": 20275200,
+     "episode_reward": 177.3550567626953
+    },
+    {
+     "samples": 20377600,
+     "episode_reward": 177.28927612304688
+    },
+    {
+     "samples": 20480000,
+     "episode_reward": 177.58970642089844
+    }
+   ]
+  },
+  {
+   "seed": 2,
+   "held_out_seed": 10002,
+   "seconds": 65.1091121249774,
+   "reward": {
+    "sampled": {
+     "mean": 177.41104523424872,
+     "low": 176.53518440047387,
+     "high": 178.28690606802357,
+     "sd": 40.44585371023023
+    },
+    "greedy": {
+     "mean": 178.26643575498105,
+     "low": 177.3901489860779,
+     "high": 179.1427225238842,
+     "sd": 40.465522713826736
+    },
+    "symmetric": {
+     "mean": 136.69100527242404,
+     "low": 135.2872101527377,
+     "high": 138.09480039211036,
+     "sd": 64.82501541399326
+    },
+    "skewed": {
+     "mean": 168.2660462142269,
+     "low": 167.43403874728713,
+     "high": 169.09805368116665,
+     "sd": 38.42077530585704
+    }
+   },
+   "gain": {
+    "sampled": {
+     "symmetric": {
+      "mean": 40.72003996182469,
+      "low": 39.59334296723328,
+      "high": 41.846736956416095,
+      "sd": 52.02906678975251
+     },
+     "skewed": {
+      "mean": 9.144999020021864,
+      "low": 8.583844785297064,
+      "high": 9.706153254746663,
+      "sd": 25.913205855703065
+     }
+    },
+    "greedy": {
+     "symmetric": {
+      "mean": 41.57543048255701,
+      "low": 40.461039756999156,
+      "high": 42.689821208114864,
+      "sd": 51.460782950749916
+     },
+     "skewed": {
+      "mean": 10.000389540754181,
+      "low": 9.44263784330506,
+      "high": 10.558141238203302,
+      "sd": 25.75608212144201
+     }
+    }
+   },
+   "curve": [
+    {
+     "samples": 102400,
+     "episode_reward": 19.110689163208008
+    },
+    {
+     "samples": 204800,
+     "episode_reward": 22.568031311035156
+    },
+    {
+     "samples": 307200,
+     "episode_reward": 22.25806427001953
+    },
+    {
+     "samples": 409600,
+     "episode_reward": 34.64728927612305
+    },
+    {
+     "samples": 512000,
+     "episode_reward": 49.940185546875
+    },
+    {
+     "samples": 614400,
+     "episode_reward": 59.564998626708984
+    },
+    {
+     "samples": 716800,
+     "episode_reward": 74.16675567626953
+    },
+    {
+     "samples": 819200,
+     "episode_reward": 87.97620391845703
+    },
+    {
+     "samples": 921600,
+     "episode_reward": 95.43549346923828
+    },
+    {
+     "samples": 1024000,
+     "episode_reward": 111.14850616455078
+    },
+    {
+     "samples": 1126400,
+     "episode_reward": 118.84897613525392
+    },
+    {
+     "samples": 1228800,
+     "episode_reward": 128.2421875
+    },
+    {
+     "samples": 1331200,
+     "episode_reward": 134.0696563720703
+    },
+    {
+     "samples": 1433600,
+     "episode_reward": 142.4522705078125
+    },
+    {
+     "samples": 1536000,
+     "episode_reward": 144.30218505859375
+    },
+    {
+     "samples": 1638400,
+     "episode_reward": 148.94334411621094
+    },
+    {
+     "samples": 1740800,
+     "episode_reward": 153.5663604736328
+    },
+    {
+     "samples": 1843200,
+     "episode_reward": 154.45895385742188
+    },
+    {
+     "samples": 1945600,
+     "episode_reward": 159.77838134765625
+    },
+    {
+     "samples": 2048000,
+     "episode_reward": 163.2317352294922
+    },
+    {
+     "samples": 2150400,
+     "episode_reward": 159.8743896484375
+    },
+    {
+     "samples": 2252800,
+     "episode_reward": 162.58558654785156
+    },
+    {
+     "samples": 2355200,
+     "episode_reward": 165.1479949951172
+    },
+    {
+     "samples": 2457600,
+     "episode_reward": 164.4208984375
+    },
+    {
+     "samples": 2560000,
+     "episode_reward": 163.10147094726562
+    },
+    {
+     "samples": 2662400,
+     "episode_reward": 165.40994262695312
+    },
+    {
+     "samples": 2764800,
+     "episode_reward": 167.17462158203125
+    },
+    {
+     "samples": 2867200,
+     "episode_reward": 167.98692321777344
+    },
+    {
+     "samples": 2969600,
+     "episode_reward": 168.3204345703125
+    },
+    {
+     "samples": 3072000,
+     "episode_reward": 170.16705322265625
+    },
+    {
+     "samples": 3174400,
+     "episode_reward": 170.49380493164062
+    },
+    {
+     "samples": 3276800,
+     "episode_reward": 169.86517333984375
+    },
+    {
+     "samples": 3379200,
+     "episode_reward": 169.15676879882812
+    },
+    {
+     "samples": 3481600,
+     "episode_reward": 172.737548828125
+    },
+    {
+     "samples": 3584000,
+     "episode_reward": 170.4560546875
+    },
+    {
+     "samples": 3686400,
+     "episode_reward": 173.0223846435547
+    },
+    {
+     "samples": 3788800,
+     "episode_reward": 174.49327087402344
+    },
+    {
+     "samples": 3891200,
+     "episode_reward": 169.03416442871094
+    },
+    {
+     "samples": 3993600,
+     "episode_reward": 170.4061737060547
+    },
+    {
+     "samples": 4096000,
+     "episode_reward": 168.88775634765625
+    },
+    {
+     "samples": 4198400,
+     "episode_reward": 172.16860961914062
+    },
+    {
+     "samples": 4300800,
+     "episode_reward": 171.2510986328125
+    },
+    {
+     "samples": 4403200,
+     "episode_reward": 175.5743408203125
+    },
+    {
+     "samples": 4505600,
+     "episode_reward": 173.18667602539062
+    },
+    {
+     "samples": 4608000,
+     "episode_reward": 171.13583374023438
+    },
+    {
+     "samples": 4710400,
+     "episode_reward": 171.70742797851562
+    },
+    {
+     "samples": 4812800,
+     "episode_reward": 173.81378173828125
+    },
+    {
+     "samples": 4915200,
+     "episode_reward": 172.71119689941406
+    },
+    {
+     "samples": 5017600,
+     "episode_reward": 174.89244079589844
+    },
+    {
+     "samples": 5120000,
+     "episode_reward": 171.27439880371094
+    },
+    {
+     "samples": 5222400,
+     "episode_reward": 173.55259704589844
+    },
+    {
+     "samples": 5324800,
+     "episode_reward": 171.16552734375
+    },
+    {
+     "samples": 5427200,
+     "episode_reward": 173.3942413330078
+    },
+    {
+     "samples": 5529600,
+     "episode_reward": 171.60691833496094
+    },
+    {
+     "samples": 5632000,
+     "episode_reward": 173.69007873535156
+    },
+    {
+     "samples": 5734400,
+     "episode_reward": 173.97938537597656
+    },
+    {
+     "samples": 5836800,
+     "episode_reward": 176.20506286621094
+    },
+    {
+     "samples": 5939200,
+     "episode_reward": 174.41763305664062
+    },
+    {
+     "samples": 6041600,
+     "episode_reward": 177.4422607421875
+    },
+    {
+     "samples": 6144000,
+     "episode_reward": 175.9673309326172
+    },
+    {
+     "samples": 6246400,
+     "episode_reward": 174.92185974121094
+    },
+    {
+     "samples": 6348800,
+     "episode_reward": 172.3524627685547
+    },
+    {
+     "samples": 6451200,
+     "episode_reward": 175.0513153076172
+    },
+    {
+     "samples": 6553600,
+     "episode_reward": 177.19631958007812
+    },
+    {
+     "samples": 6656000,
+     "episode_reward": 173.34178161621094
+    },
+    {
+     "samples": 6758400,
+     "episode_reward": 175.2490692138672
+    },
+    {
+     "samples": 6860800,
+     "episode_reward": 172.14151000976562
+    },
+    {
+     "samples": 6963200,
+     "episode_reward": 175.33041381835938
+    },
+    {
+     "samples": 7065600,
+     "episode_reward": 177.0623779296875
+    },
+    {
+     "samples": 7168000,
+     "episode_reward": 176.5025634765625
+    },
+    {
+     "samples": 7270400,
+     "episode_reward": 172.0050048828125
+    },
+    {
+     "samples": 7372800,
+     "episode_reward": 175.8406982421875
+    },
+    {
+     "samples": 7475200,
+     "episode_reward": 173.3983154296875
+    },
+    {
+     "samples": 7577600,
+     "episode_reward": 174.37734985351562
+    },
+    {
+     "samples": 7680000,
+     "episode_reward": 176.65289306640625
+    },
+    {
+     "samples": 7782400,
+     "episode_reward": 174.16444396972656
+    },
+    {
+     "samples": 7884800,
+     "episode_reward": 176.2565460205078
+    },
+    {
+     "samples": 7987200,
+     "episode_reward": 174.06642150878906
+    },
+    {
+     "samples": 8089600,
+     "episode_reward": 172.3743133544922
+    },
+    {
+     "samples": 8192000,
+     "episode_reward": 176.07615661621094
+    },
+    {
+     "samples": 8294400,
+     "episode_reward": 174.94937133789062
+    },
+    {
+     "samples": 8396800,
+     "episode_reward": 175.72935485839844
+    },
+    {
+     "samples": 8499200,
+     "episode_reward": 174.0522918701172
+    },
+    {
+     "samples": 8601600,
+     "episode_reward": 177.15472412109375
+    },
+    {
+     "samples": 8704000,
+     "episode_reward": 177.64773559570312
+    },
+    {
+     "samples": 8806400,
+     "episode_reward": 177.31031799316406
+    },
+    {
+     "samples": 8908800,
+     "episode_reward": 177.70701599121094
+    },
+    {
+     "samples": 9011200,
+     "episode_reward": 176.16921997070312
+    },
+    {
+     "samples": 9113600,
+     "episode_reward": 174.95298767089844
+    },
+    {
+     "samples": 9216000,
+     "episode_reward": 176.24118041992188
+    },
+    {
+     "samples": 9318400,
+     "episode_reward": 177.2078857421875
+    },
+    {
+     "samples": 9420800,
+     "episode_reward": 174.51800537109375
+    },
+    {
+     "samples": 9523200,
+     "episode_reward": 175.53228759765625
+    },
+    {
+     "samples": 9625600,
+     "episode_reward": 177.84512329101562
+    },
+    {
+     "samples": 9728000,
+     "episode_reward": 179.6635284423828
+    },
+    {
+     "samples": 9830400,
+     "episode_reward": 174.6506805419922
+    },
+    {
+     "samples": 9932800,
+     "episode_reward": 173.893310546875
+    },
+    {
+     "samples": 10035200,
+     "episode_reward": 177.91854858398438
+    },
+    {
+     "samples": 10137600,
+     "episode_reward": 177.8660125732422
+    },
+    {
+     "samples": 10240000,
+     "episode_reward": 176.58038330078125
+    },
+    {
+     "samples": 10342400,
+     "episode_reward": 173.69207763671875
+    },
+    {
+     "samples": 10444800,
+     "episode_reward": 174.36669921875
+    },
+    {
+     "samples": 10547200,
+     "episode_reward": 174.9329071044922
+    },
+    {
+     "samples": 10649600,
+     "episode_reward": 177.51658630371094
+    },
+    {
+     "samples": 10752000,
+     "episode_reward": 177.41348266601562
+    },
+    {
+     "samples": 10854400,
+     "episode_reward": 177.35263061523438
+    },
+    {
+     "samples": 10956800,
+     "episode_reward": 176.15487670898438
+    },
+    {
+     "samples": 11059200,
+     "episode_reward": 177.52964782714844
+    },
+    {
+     "samples": 11161600,
+     "episode_reward": 178.0993194580078
+    },
+    {
+     "samples": 11264000,
+     "episode_reward": 176.1593780517578
+    },
+    {
+     "samples": 11366400,
+     "episode_reward": 176.66766357421875
+    },
+    {
+     "samples": 11468800,
+     "episode_reward": 175.22879028320312
+    },
+    {
+     "samples": 11571200,
+     "episode_reward": 176.9344940185547
+    },
+    {
+     "samples": 11673600,
+     "episode_reward": 174.7742156982422
+    },
+    {
+     "samples": 11776000,
+     "episode_reward": 175.93626403808594
+    },
+    {
+     "samples": 11878400,
+     "episode_reward": 174.35072326660156
+    },
+    {
+     "samples": 11980800,
+     "episode_reward": 177.48350524902344
+    },
+    {
+     "samples": 12083200,
+     "episode_reward": 175.3301239013672
+    },
+    {
+     "samples": 12185600,
+     "episode_reward": 176.8612823486328
+    },
+    {
+     "samples": 12288000,
+     "episode_reward": 176.1960906982422
+    },
+    {
+     "samples": 12390400,
+     "episode_reward": 178.6142578125
+    },
+    {
+     "samples": 12492800,
+     "episode_reward": 173.7499237060547
+    },
+    {
+     "samples": 12595200,
+     "episode_reward": 173.17588806152344
+    },
+    {
+     "samples": 12697600,
+     "episode_reward": 178.2993621826172
+    },
+    {
+     "samples": 12800000,
+     "episode_reward": 176.74746704101562
+    },
+    {
+     "samples": 12902400,
+     "episode_reward": 178.29232788085938
+    },
+    {
+     "samples": 13004800,
+     "episode_reward": 176.0617218017578
+    },
+    {
+     "samples": 13107200,
+     "episode_reward": 180.59796142578125
+    },
+    {
+     "samples": 13209600,
+     "episode_reward": 177.11856079101562
+    },
+    {
+     "samples": 13312000,
+     "episode_reward": 176.1439666748047
+    },
+    {
+     "samples": 13414400,
+     "episode_reward": 178.2887725830078
+    },
+    {
+     "samples": 13516800,
+     "episode_reward": 176.39605712890625
+    },
+    {
+     "samples": 13619200,
+     "episode_reward": 175.16744995117188
+    },
+    {
+     "samples": 13721600,
+     "episode_reward": 170.76280212402344
+    },
+    {
+     "samples": 13824000,
+     "episode_reward": 180.96859741210938
+    },
+    {
+     "samples": 13926400,
+     "episode_reward": 177.92724609375
+    },
+    {
+     "samples": 14028800,
+     "episode_reward": 177.10653686523438
+    },
+    {
+     "samples": 14131200,
+     "episode_reward": 176.9588165283203
+    },
+    {
+     "samples": 14233600,
+     "episode_reward": 177.08578491210938
+    },
+    {
+     "samples": 14336000,
+     "episode_reward": 176.40673828125
+    },
+    {
+     "samples": 14438400,
+     "episode_reward": 178.80953979492188
+    },
+    {
+     "samples": 14540800,
+     "episode_reward": 177.79908752441406
+    },
+    {
+     "samples": 14643200,
+     "episode_reward": 179.00828552246094
+    },
+    {
+     "samples": 14745600,
+     "episode_reward": 179.77774047851562
+    },
+    {
+     "samples": 14848000,
+     "episode_reward": 177.0146026611328
+    },
+    {
+     "samples": 14950400,
+     "episode_reward": 179.41908264160156
+    },
+    {
+     "samples": 15052800,
+     "episode_reward": 178.08676147460938
+    },
+    {
+     "samples": 15155200,
+     "episode_reward": 177.67233276367188
+    },
+    {
+     "samples": 15257600,
+     "episode_reward": 179.1457977294922
+    },
+    {
+     "samples": 15360000,
+     "episode_reward": 177.4375457763672
+    },
+    {
+     "samples": 15462400,
+     "episode_reward": 178.2954864501953
+    },
+    {
+     "samples": 15564800,
+     "episode_reward": 175.06533813476562
+    },
+    {
+     "samples": 15667200,
+     "episode_reward": 175.35824584960938
+    },
+    {
+     "samples": 15769600,
+     "episode_reward": 175.6457061767578
+    },
+    {
+     "samples": 15872000,
+     "episode_reward": 172.68785095214844
+    },
+    {
+     "samples": 15974400,
+     "episode_reward": 177.36639404296875
+    },
+    {
+     "samples": 16076800,
+     "episode_reward": 177.83128356933594
+    },
+    {
+     "samples": 16179200,
+     "episode_reward": 175.4459686279297
+    },
+    {
+     "samples": 16281600,
+     "episode_reward": 176.76783752441406
+    },
+    {
+     "samples": 16384000,
+     "episode_reward": 178.2417449951172
+    },
+    {
+     "samples": 16486400,
+     "episode_reward": 179.602783203125
+    },
+    {
+     "samples": 16588800,
+     "episode_reward": 177.74391174316406
+    },
+    {
+     "samples": 16691200,
+     "episode_reward": 177.46580505371094
+    },
+    {
+     "samples": 16793600,
+     "episode_reward": 175.9645233154297
+    },
+    {
+     "samples": 16896000,
+     "episode_reward": 177.1602325439453
+    },
+    {
+     "samples": 16998400,
+     "episode_reward": 172.37559509277344
+    },
+    {
+     "samples": 17100800,
+     "episode_reward": 176.81185913085938
+    },
+    {
+     "samples": 17203200,
+     "episode_reward": 179.1790771484375
+    },
+    {
+     "samples": 17305600,
+     "episode_reward": 176.59483337402344
+    },
+    {
+     "samples": 17408000,
+     "episode_reward": 177.6959686279297
+    },
+    {
+     "samples": 17510400,
+     "episode_reward": 176.55035400390625
+    },
+    {
+     "samples": 17612800,
+     "episode_reward": 174.73025512695312
+    },
+    {
+     "samples": 17715200,
+     "episode_reward": 178.1051483154297
+    },
+    {
+     "samples": 17817600,
+     "episode_reward": 178.03802490234375
+    },
+    {
+     "samples": 17920000,
+     "episode_reward": 176.9219970703125
+    },
+    {
+     "samples": 18022400,
+     "episode_reward": 180.7117919921875
+    },
+    {
+     "samples": 18124800,
+     "episode_reward": 178.69554138183594
+    },
+    {
+     "samples": 18227200,
+     "episode_reward": 178.62451171875
+    },
+    {
+     "samples": 18329600,
+     "episode_reward": 175.92556762695312
+    },
+    {
+     "samples": 18432000,
+     "episode_reward": 177.92584228515625
+    },
+    {
+     "samples": 18534400,
+     "episode_reward": 177.50601196289062
+    },
+    {
+     "samples": 18636800,
+     "episode_reward": 177.03036499023438
+    },
+    {
+     "samples": 18739200,
+     "episode_reward": 178.32415771484375
+    },
+    {
+     "samples": 18841600,
+     "episode_reward": 180.08792114257812
+    },
+    {
+     "samples": 18944000,
+     "episode_reward": 175.63189697265625
+    },
+    {
+     "samples": 19046400,
+     "episode_reward": 178.64453125
+    },
+    {
+     "samples": 19148800,
+     "episode_reward": 170.8878173828125
+    },
+    {
+     "samples": 19251200,
+     "episode_reward": 176.3909149169922
+    },
+    {
+     "samples": 19353600,
+     "episode_reward": 178.09555053710938
+    },
+    {
+     "samples": 19456000,
+     "episode_reward": 177.13523864746094
+    },
+    {
+     "samples": 19558400,
+     "episode_reward": 178.3935089111328
+    },
+    {
+     "samples": 19660800,
+     "episode_reward": 173.85736083984375
+    },
+    {
+     "samples": 19763200,
+     "episode_reward": 179.25662231445312
+    },
+    {
+     "samples": 19865600,
+     "episode_reward": 178.0811767578125
+    },
+    {
+     "samples": 19968000,
+     "episode_reward": 180.38929748535156
+    },
+    {
+     "samples": 20070400,
+     "episode_reward": 174.8730926513672
+    },
+    {
+     "samples": 20172800,
+     "episode_reward": 172.21180725097656
+    },
+    {
+     "samples": 20275200,
+     "episode_reward": 175.3894805908203
+    },
+    {
+     "samples": 20377600,
+     "episode_reward": 177.34091186523438
+    },
+    {
+     "samples": 20480000,
+     "episode_reward": 181.69879150390625
+    }
+   ]
+  },
+  {
+   "seed": 3,
+   "held_out_seed": 10003,
+   "seconds": 62.603526207996765,
+   "reward": {
+    "sampled": {
+     "mean": 176.65809203155777,
+     "low": 175.76411318268686,
+     "high": 177.5520708804287,
+     "sd": 41.28251469544326
+    },
+    "greedy": {
+     "mean": 176.88112181511562,
+     "low": 175.98728100145988,
+     "high": 177.77496262877136,
+     "sd": 41.27614044978179
+    },
+    "symmetric": {
+     "mean": 136.41244200721076,
+     "low": 135.00392539209105,
+     "high": 137.82095862233047,
+     "sd": 65.0430465283308
+    },
+    "skewed": {
+     "mean": 168.35122288603824,
+     "low": 167.53102479848474,
+     "high": 169.17142097359175,
+     "sd": 37.87543703675595
+    }
+   },
+   "gain": {
+    "sampled": {
+     "symmetric": {
+      "mean": 40.24565002434699,
+      "low": 39.13638641873509,
+      "high": 41.354913629958894,
+      "sd": 51.22402074459533
+     },
+     "skewed": {
+      "mean": 8.306869145519528,
+      "low": 7.744992266298396,
+      "high": 8.868746024740659,
+      "sd": 25.946576423784315
+     }
+    },
+    "greedy": {
+     "symmetric": {
+      "mean": 40.46867980790485,
+      "low": 39.364518162707135,
+      "high": 41.57284145310256,
+      "sd": 50.98842036541364
+     },
+     "skewed": {
+      "mean": 8.529898929077387,
+      "low": 7.965253580241277,
+      "high": 9.094544277913496,
+      "sd": 26.074419926691057
+     }
+    }
+   },
+   "curve": [
+    {
+     "samples": 102400,
+     "episode_reward": 16.578041076660156
+    },
+    {
+     "samples": 204800,
+     "episode_reward": 19.516990661621094
+    },
+    {
+     "samples": 307200,
+     "episode_reward": 33.86861038208008
+    },
+    {
+     "samples": 409600,
+     "episode_reward": 39.18513870239258
+    },
+    {
+     "samples": 512000,
+     "episode_reward": 46.909263610839844
+    },
+    {
+     "samples": 614400,
+     "episode_reward": 59.80622863769531
+    },
+    {
+     "samples": 716800,
+     "episode_reward": 73.19908905029297
+    },
+    {
+     "samples": 819200,
+     "episode_reward": 87.0914077758789
+    },
+    {
+     "samples": 921600,
+     "episode_reward": 101.47348785400389
+    },
+    {
+     "samples": 1024000,
+     "episode_reward": 109.9072494506836
+    },
+    {
+     "samples": 1126400,
+     "episode_reward": 119.52926635742188
+    },
+    {
+     "samples": 1228800,
+     "episode_reward": 128.79550170898438
+    },
+    {
+     "samples": 1331200,
+     "episode_reward": 133.515869140625
+    },
+    {
+     "samples": 1433600,
+     "episode_reward": 135.42295837402344
+    },
+    {
+     "samples": 1536000,
+     "episode_reward": 141.94308471679688
+    },
+    {
+     "samples": 1638400,
+     "episode_reward": 144.62640380859375
+    },
+    {
+     "samples": 1740800,
+     "episode_reward": 148.7747039794922
+    },
+    {
+     "samples": 1843200,
+     "episode_reward": 152.10079956054688
+    },
+    {
+     "samples": 1945600,
+     "episode_reward": 156.89138793945312
+    },
+    {
+     "samples": 2048000,
+     "episode_reward": 158.39776611328125
+    },
+    {
+     "samples": 2150400,
+     "episode_reward": 159.8121337890625
+    },
+    {
+     "samples": 2252800,
+     "episode_reward": 159.18348693847656
+    },
+    {
+     "samples": 2355200,
+     "episode_reward": 164.56533813476562
+    },
+    {
+     "samples": 2457600,
+     "episode_reward": 166.0337677001953
+    },
+    {
+     "samples": 2560000,
+     "episode_reward": 164.63211059570312
+    },
+    {
+     "samples": 2662400,
+     "episode_reward": 164.8351287841797
+    },
+    {
+     "samples": 2764800,
+     "episode_reward": 164.73483276367188
+    },
+    {
+     "samples": 2867200,
+     "episode_reward": 166.59408569335938
+    },
+    {
+     "samples": 2969600,
+     "episode_reward": 168.6670684814453
+    },
+    {
+     "samples": 3072000,
+     "episode_reward": 168.5865020751953
+    },
+    {
+     "samples": 3174400,
+     "episode_reward": 168.45999145507812
+    },
+    {
+     "samples": 3276800,
+     "episode_reward": 169.2740478515625
+    },
+    {
+     "samples": 3379200,
+     "episode_reward": 167.7146759033203
+    },
+    {
+     "samples": 3481600,
+     "episode_reward": 170.86837768554688
+    },
+    {
+     "samples": 3584000,
+     "episode_reward": 169.11737060546875
+    },
+    {
+     "samples": 3686400,
+     "episode_reward": 171.5923309326172
+    },
+    {
+     "samples": 3788800,
+     "episode_reward": 170.1629638671875
+    },
+    {
+     "samples": 3891200,
+     "episode_reward": 168.5349578857422
+    },
+    {
+     "samples": 3993600,
+     "episode_reward": 171.66673278808594
+    },
+    {
+     "samples": 4096000,
+     "episode_reward": 172.17100524902344
+    },
+    {
+     "samples": 4198400,
+     "episode_reward": 170.29368591308594
+    },
+    {
+     "samples": 4300800,
+     "episode_reward": 171.2996368408203
+    },
+    {
+     "samples": 4403200,
+     "episode_reward": 169.84689331054688
+    },
+    {
+     "samples": 4505600,
+     "episode_reward": 171.77151489257812
+    },
+    {
+     "samples": 4608000,
+     "episode_reward": 175.96380615234375
+    },
+    {
+     "samples": 4710400,
+     "episode_reward": 170.6207733154297
+    },
+    {
+     "samples": 4812800,
+     "episode_reward": 171.50238037109375
+    },
+    {
+     "samples": 4915200,
+     "episode_reward": 173.7548065185547
+    },
+    {
+     "samples": 5017600,
+     "episode_reward": 169.0738525390625
+    },
+    {
+     "samples": 5120000,
+     "episode_reward": 169.3338165283203
+    },
+    {
+     "samples": 5222400,
+     "episode_reward": 174.7932586669922
+    },
+    {
+     "samples": 5324800,
+     "episode_reward": 171.6689453125
+    },
+    {
+     "samples": 5427200,
+     "episode_reward": 169.86837768554688
+    },
+    {
+     "samples": 5529600,
+     "episode_reward": 171.6850128173828
+    },
+    {
+     "samples": 5632000,
+     "episode_reward": 177.5401611328125
+    },
+    {
+     "samples": 5734400,
+     "episode_reward": 175.64073181152344
+    },
+    {
+     "samples": 5836800,
+     "episode_reward": 172.33335876464844
+    },
+    {
+     "samples": 5939200,
+     "episode_reward": 169.12112426757812
+    },
+    {
+     "samples": 6041600,
+     "episode_reward": 169.88653564453125
+    },
+    {
+     "samples": 6144000,
+     "episode_reward": 172.048095703125
+    },
+    {
+     "samples": 6246400,
+     "episode_reward": 174.0304718017578
+    },
+    {
+     "samples": 6348800,
+     "episode_reward": 174.17584228515625
+    },
+    {
+     "samples": 6451200,
+     "episode_reward": 173.6997833251953
+    },
+    {
+     "samples": 6553600,
+     "episode_reward": 174.6614990234375
+    },
+    {
+     "samples": 6656000,
+     "episode_reward": 175.29641723632812
+    },
+    {
+     "samples": 6758400,
+     "episode_reward": 174.24658203125
+    },
+    {
+     "samples": 6860800,
+     "episode_reward": 174.00994873046875
+    },
+    {
+     "samples": 6963200,
+     "episode_reward": 173.9383087158203
+    },
+    {
+     "samples": 7065600,
+     "episode_reward": 177.08251953125
+    },
+    {
+     "samples": 7168000,
+     "episode_reward": 174.35049438476562
+    },
+    {
+     "samples": 7270400,
+     "episode_reward": 174.31080627441406
+    },
+    {
+     "samples": 7372800,
+     "episode_reward": 175.33078002929688
+    },
+    {
+     "samples": 7475200,
+     "episode_reward": 173.81838989257812
+    },
+    {
+     "samples": 7577600,
+     "episode_reward": 176.85635375976562
+    },
+    {
+     "samples": 7680000,
+     "episode_reward": 175.3977813720703
+    },
+    {
+     "samples": 7782400,
+     "episode_reward": 173.56422424316406
+    },
+    {
+     "samples": 7884800,
+     "episode_reward": 175.79669189453125
+    },
+    {
+     "samples": 7987200,
+     "episode_reward": 176.50399780273438
+    },
+    {
+     "samples": 8089600,
+     "episode_reward": 172.48110961914062
+    },
+    {
+     "samples": 8192000,
+     "episode_reward": 175.4529266357422
+    },
+    {
+     "samples": 8294400,
+     "episode_reward": 175.01535034179688
+    },
+    {
+     "samples": 8396800,
+     "episode_reward": 174.0862274169922
+    },
+    {
+     "samples": 8499200,
+     "episode_reward": 174.54078674316406
+    },
+    {
+     "samples": 8601600,
+     "episode_reward": 173.06675720214844
+    },
+    {
+     "samples": 8704000,
+     "episode_reward": 176.0546417236328
+    },
+    {
+     "samples": 8806400,
+     "episode_reward": 174.95199584960938
+    },
+    {
+     "samples": 8908800,
+     "episode_reward": 175.10951232910156
+    },
+    {
+     "samples": 9011200,
+     "episode_reward": 177.9796905517578
+    },
+    {
+     "samples": 9113600,
+     "episode_reward": 173.81069946289062
+    },
+    {
+     "samples": 9216000,
+     "episode_reward": 173.78732299804688
+    },
+    {
+     "samples": 9318400,
+     "episode_reward": 174.8021240234375
+    },
+    {
+     "samples": 9420800,
+     "episode_reward": 173.3549346923828
+    },
+    {
+     "samples": 9523200,
+     "episode_reward": 172.31199645996094
+    },
+    {
+     "samples": 9625600,
+     "episode_reward": 174.06365966796875
+    },
+    {
+     "samples": 9728000,
+     "episode_reward": 175.3282928466797
+    },
+    {
+     "samples": 9830400,
+     "episode_reward": 178.30184936523438
+    },
+    {
+     "samples": 9932800,
+     "episode_reward": 177.20358276367188
+    },
+    {
+     "samples": 10035200,
+     "episode_reward": 172.36593627929688
+    },
+    {
+     "samples": 10137600,
+     "episode_reward": 175.222412109375
+    },
+    {
+     "samples": 10240000,
+     "episode_reward": 173.3916473388672
+    },
+    {
+     "samples": 10342400,
+     "episode_reward": 176.9382781982422
+    },
+    {
+     "samples": 10444800,
+     "episode_reward": 178.60862731933594
+    },
+    {
+     "samples": 10547200,
+     "episode_reward": 173.17462158203125
+    },
+    {
+     "samples": 10649600,
+     "episode_reward": 176.37493896484375
+    },
+    {
+     "samples": 10752000,
+     "episode_reward": 177.07827758789062
+    },
+    {
+     "samples": 10854400,
+     "episode_reward": 176.7353057861328
+    },
+    {
+     "samples": 10956800,
+     "episode_reward": 176.08314514160156
+    },
+    {
+     "samples": 11059200,
+     "episode_reward": 177.28573608398438
+    },
+    {
+     "samples": 11161600,
+     "episode_reward": 178.8878173828125
+    },
+    {
+     "samples": 11264000,
+     "episode_reward": 176.78797912597656
+    },
+    {
+     "samples": 11366400,
+     "episode_reward": 174.51300048828125
+    },
+    {
+     "samples": 11468800,
+     "episode_reward": 177.6136932373047
+    },
+    {
+     "samples": 11571200,
+     "episode_reward": 176.16000366210938
+    },
+    {
+     "samples": 11673600,
+     "episode_reward": 178.0872802734375
+    },
+    {
+     "samples": 11776000,
+     "episode_reward": 176.9977569580078
+    },
+    {
+     "samples": 11878400,
+     "episode_reward": 177.6966552734375
+    },
+    {
+     "samples": 11980800,
+     "episode_reward": 177.48707580566406
+    },
+    {
+     "samples": 12083200,
+     "episode_reward": 177.0454864501953
+    },
+    {
+     "samples": 12185600,
+     "episode_reward": 176.81362915039062
+    },
+    {
+     "samples": 12288000,
+     "episode_reward": 174.44381713867188
+    },
+    {
+     "samples": 12390400,
+     "episode_reward": 174.86886596679688
+    },
+    {
+     "samples": 12492800,
+     "episode_reward": 175.44589233398438
+    },
+    {
+     "samples": 12595200,
+     "episode_reward": 177.68341064453125
+    },
+    {
+     "samples": 12697600,
+     "episode_reward": 182.75790405273438
+    },
+    {
+     "samples": 12800000,
+     "episode_reward": 178.3356170654297
+    },
+    {
+     "samples": 12902400,
+     "episode_reward": 175.15396118164062
+    },
+    {
+     "samples": 13004800,
+     "episode_reward": 177.5605010986328
+    },
+    {
+     "samples": 13107200,
+     "episode_reward": 177.45396423339844
+    },
+    {
+     "samples": 13209600,
+     "episode_reward": 174.88609313964844
+    },
+    {
+     "samples": 13312000,
+     "episode_reward": 173.622314453125
+    },
+    {
+     "samples": 13414400,
+     "episode_reward": 174.47283935546875
+    },
+    {
+     "samples": 13516800,
+     "episode_reward": 176.2123260498047
+    },
+    {
+     "samples": 13619200,
+     "episode_reward": 174.8679962158203
+    },
+    {
+     "samples": 13721600,
+     "episode_reward": 177.59823608398438
+    },
+    {
+     "samples": 13824000,
+     "episode_reward": 179.65155029296875
+    },
+    {
+     "samples": 13926400,
+     "episode_reward": 175.6820526123047
+    },
+    {
+     "samples": 14028800,
+     "episode_reward": 175.8546600341797
+    },
+    {
+     "samples": 14131200,
+     "episode_reward": 178.2462921142578
+    },
+    {
+     "samples": 14233600,
+     "episode_reward": 174.18853759765625
+    },
+    {
+     "samples": 14336000,
+     "episode_reward": 174.37965393066406
+    },
+    {
+     "samples": 14438400,
+     "episode_reward": 176.27169799804688
+    },
+    {
+     "samples": 14540800,
+     "episode_reward": 176.91241455078125
+    },
+    {
+     "samples": 14643200,
+     "episode_reward": 174.47518920898438
+    },
+    {
+     "samples": 14745600,
+     "episode_reward": 176.60293579101562
+    },
+    {
+     "samples": 14848000,
+     "episode_reward": 177.7554168701172
+    },
+    {
+     "samples": 14950400,
+     "episode_reward": 176.44117736816406
+    },
+    {
+     "samples": 15052800,
+     "episode_reward": 179.29176330566406
+    },
+    {
+     "samples": 15155200,
+     "episode_reward": 176.45068359375
+    },
+    {
+     "samples": 15257600,
+     "episode_reward": 173.8896942138672
+    },
+    {
+     "samples": 15360000,
+     "episode_reward": 174.56187438964844
+    },
+    {
+     "samples": 15462400,
+     "episode_reward": 172.33045959472656
+    },
+    {
+     "samples": 15564800,
+     "episode_reward": 174.61795043945312
+    },
+    {
+     "samples": 15667200,
+     "episode_reward": 176.27008056640625
+    },
+    {
+     "samples": 15769600,
+     "episode_reward": 176.27833557128906
+    },
+    {
+     "samples": 15872000,
+     "episode_reward": 175.26055908203125
+    },
+    {
+     "samples": 15974400,
+     "episode_reward": 177.73777770996094
+    },
+    {
+     "samples": 16076800,
+     "episode_reward": 180.596923828125
+    },
+    {
+     "samples": 16179200,
+     "episode_reward": 176.84347534179688
+    },
+    {
+     "samples": 16281600,
+     "episode_reward": 176.3634796142578
+    },
+    {
+     "samples": 16384000,
+     "episode_reward": 180.646240234375
+    },
+    {
+     "samples": 16486400,
+     "episode_reward": 177.1632080078125
+    },
+    {
+     "samples": 16588800,
+     "episode_reward": 176.1016387939453
+    },
+    {
+     "samples": 16691200,
+     "episode_reward": 178.2597198486328
+    },
+    {
+     "samples": 16793600,
+     "episode_reward": 175.18458557128906
+    },
+    {
+     "samples": 16896000,
+     "episode_reward": 179.1731719970703
+    },
+    {
+     "samples": 16998400,
+     "episode_reward": 174.7509765625
+    },
+    {
+     "samples": 17100800,
+     "episode_reward": 174.4295196533203
+    },
+    {
+     "samples": 17203200,
+     "episode_reward": 177.1145477294922
+    },
+    {
+     "samples": 17305600,
+     "episode_reward": 173.53720092773438
+    },
+    {
+     "samples": 17408000,
+     "episode_reward": 173.70545959472656
+    },
+    {
+     "samples": 17510400,
+     "episode_reward": 181.55982971191406
+    },
+    {
+     "samples": 17612800,
+     "episode_reward": 178.19932556152344
+    },
+    {
+     "samples": 17715200,
+     "episode_reward": 176.02098083496094
+    },
+    {
+     "samples": 17817600,
+     "episode_reward": 177.7570037841797
+    },
+    {
+     "samples": 17920000,
+     "episode_reward": 174.04949951171875
+    },
+    {
+     "samples": 18022400,
+     "episode_reward": 180.33709716796875
+    },
+    {
+     "samples": 18124800,
+     "episode_reward": 175.7991485595703
+    },
+    {
+     "samples": 18227200,
+     "episode_reward": 177.00717163085938
+    },
+    {
+     "samples": 18329600,
+     "episode_reward": 173.92620849609375
+    },
+    {
+     "samples": 18432000,
+     "episode_reward": 178.02330017089844
+    },
+    {
+     "samples": 18534400,
+     "episode_reward": 180.66795349121094
+    },
+    {
+     "samples": 18636800,
+     "episode_reward": 176.4355926513672
+    },
+    {
+     "samples": 18739200,
+     "episode_reward": 175.87513732910156
+    },
+    {
+     "samples": 18841600,
+     "episode_reward": 175.1234130859375
+    },
+    {
+     "samples": 18944000,
+     "episode_reward": 175.1649627685547
+    },
+    {
+     "samples": 19046400,
+     "episode_reward": 172.05496215820312
+    },
+    {
+     "samples": 19148800,
+     "episode_reward": 176.64065551757812
+    },
+    {
+     "samples": 19251200,
+     "episode_reward": 174.73680114746094
+    },
+    {
+     "samples": 19353600,
+     "episode_reward": 177.8778839111328
+    },
+    {
+     "samples": 19456000,
+     "episode_reward": 176.52732849121094
+    },
+    {
+     "samples": 19558400,
+     "episode_reward": 177.4567108154297
+    },
+    {
+     "samples": 19660800,
+     "episode_reward": 177.51502990722656
+    },
+    {
+     "samples": 19763200,
+     "episode_reward": 176.10316467285156
+    },
+    {
+     "samples": 19865600,
+     "episode_reward": 178.36219787597656
+    },
+    {
+     "samples": 19968000,
+     "episode_reward": 177.92355346679688
+    },
+    {
+     "samples": 20070400,
+     "episode_reward": 177.96044921875
+    },
+    {
+     "samples": 20172800,
+     "episode_reward": 178.00729370117188
+    },
+    {
+     "samples": 20275200,
+     "episode_reward": 178.07281494140625
+    },
+    {
+     "samples": 20377600,
+     "episode_reward": 177.215576171875
+    },
+    {
+     "samples": 20480000,
+     "episode_reward": 176.70657348632812
+    }
+   ]
+  },
+  {
+   "seed": 4,
+   "held_out_seed": 10004,
+   "seconds": 43.34643508397858,
+   "reward": {
+    "sampled": {
+     "mean": 177.34166137165357,
+     "low": 176.44530681615717,
+     "high": 178.23801592714997,
+     "sd": 41.39222103111568
+    },
+    "greedy": {
+     "mean": 177.56575074035558,
+     "low": 176.66824830280038,
+     "high": 178.4632531779108,
+     "sd": 41.44522839031775
+    },
+    "symmetric": {
+     "mean": 135.3302767964547,
+     "low": 133.92720041197205,
+     "high": 136.73335318093737,
+     "sd": 64.79182537080106
+    },
+    "skewed": {
+     "mean": 168.29298960388513,
+     "low": 167.46129349950613,
+     "high": 169.12468570826414,
+     "sd": 38.40639708034858
+    }
+   },
+   "gain": {
+    "sampled": {
+     "symmetric": {
+      "mean": 42.011384575198875,
+      "low": 40.90388831686982,
+      "high": 43.11888083352793,
+      "sd": 51.142407471229824
+     },
+     "skewed": {
+      "mean": 9.048671767768443,
+      "low": 8.484137812523024,
+      "high": 9.613205723013863,
+      "sd": 26.069275948675887
+     }
+    },
+    "greedy": {
+     "symmetric": {
+      "mean": 42.23547394390087,
+      "low": 41.13135336395731,
+      "high": 43.33959452384443,
+      "sd": 50.986524037597846
+     },
+     "skewed": {
+      "mean": 9.272761136470432,
+      "low": 8.711452187161257,
+      "high": 9.834070085779608,
+      "sd": 25.920350327981318
+     }
+    }
+   },
+   "curve": [
+    {
+     "samples": 102400,
+     "episode_reward": 16.3211727142334
+    },
+    {
+     "samples": 204800,
+     "episode_reward": 19.6776065826416
+    },
+    {
+     "samples": 307200,
+     "episode_reward": 27.932506561279297
+    },
+    {
+     "samples": 409600,
+     "episode_reward": 40.87334442138672
+    },
+    {
+     "samples": 512000,
+     "episode_reward": 50.41330337524415
+    },
+    {
+     "samples": 614400,
+     "episode_reward": 68.03073120117188
+    },
+    {
+     "samples": 716800,
+     "episode_reward": 79.59221649169922
+    },
+    {
+     "samples": 819200,
+     "episode_reward": 91.40080261230469
+    },
+    {
+     "samples": 921600,
+     "episode_reward": 103.54908752441405
+    },
+    {
+     "samples": 1024000,
+     "episode_reward": 113.43924713134766
+    },
+    {
+     "samples": 1126400,
+     "episode_reward": 124.1142807006836
+    },
+    {
+     "samples": 1228800,
+     "episode_reward": 131.51104736328125
+    },
+    {
+     "samples": 1331200,
+     "episode_reward": 133.44622802734375
+    },
+    {
+     "samples": 1433600,
+     "episode_reward": 139.0281524658203
+    },
+    {
+     "samples": 1536000,
+     "episode_reward": 146.0823211669922
+    },
+    {
+     "samples": 1638400,
+     "episode_reward": 151.8582305908203
+    },
+    {
+     "samples": 1740800,
+     "episode_reward": 152.22259521484375
+    },
+    {
+     "samples": 1843200,
+     "episode_reward": 154.4221649169922
+    },
+    {
+     "samples": 1945600,
+     "episode_reward": 158.2784423828125
+    },
+    {
+     "samples": 2048000,
+     "episode_reward": 158.1574249267578
+    },
+    {
+     "samples": 2150400,
+     "episode_reward": 162.42166137695312
+    },
+    {
+     "samples": 2252800,
+     "episode_reward": 162.05941772460938
+    },
+    {
+     "samples": 2355200,
+     "episode_reward": 161.8291473388672
+    },
+    {
+     "samples": 2457600,
+     "episode_reward": 165.4925994873047
+    },
+    {
+     "samples": 2560000,
+     "episode_reward": 169.4410400390625
+    },
+    {
+     "samples": 2662400,
+     "episode_reward": 164.89056396484375
+    },
+    {
+     "samples": 2764800,
+     "episode_reward": 164.76361083984375
+    },
+    {
+     "samples": 2867200,
+     "episode_reward": 166.71441650390625
+    },
+    {
+     "samples": 2969600,
+     "episode_reward": 167.68603515625
+    },
+    {
+     "samples": 3072000,
+     "episode_reward": 166.2509002685547
+    },
+    {
+     "samples": 3174400,
+     "episode_reward": 167.9619140625
+    },
+    {
+     "samples": 3276800,
+     "episode_reward": 168.10072326660156
+    },
+    {
+     "samples": 3379200,
+     "episode_reward": 165.7642364501953
+    },
+    {
+     "samples": 3481600,
+     "episode_reward": 169.2618865966797
+    },
+    {
+     "samples": 3584000,
+     "episode_reward": 172.88232421875
+    },
+    {
+     "samples": 3686400,
+     "episode_reward": 169.89768981933594
+    },
+    {
+     "samples": 3788800,
+     "episode_reward": 168.6714630126953
+    },
+    {
+     "samples": 3891200,
+     "episode_reward": 172.1948699951172
+    },
+    {
+     "samples": 3993600,
+     "episode_reward": 171.07142639160156
+    },
+    {
+     "samples": 4096000,
+     "episode_reward": 171.7617645263672
+    },
+    {
+     "samples": 4198400,
+     "episode_reward": 171.49258422851562
+    },
+    {
+     "samples": 4300800,
+     "episode_reward": 173.30313110351562
+    },
+    {
+     "samples": 4403200,
+     "episode_reward": 171.1793212890625
+    },
+    {
+     "samples": 4505600,
+     "episode_reward": 171.49343872070312
+    },
+    {
+     "samples": 4608000,
+     "episode_reward": 170.8459014892578
+    },
+    {
+     "samples": 4710400,
+     "episode_reward": 172.30162048339844
+    },
+    {
+     "samples": 4812800,
+     "episode_reward": 176.79721069335938
+    },
+    {
+     "samples": 4915200,
+     "episode_reward": 172.78070068359375
+    },
+    {
+     "samples": 5017600,
+     "episode_reward": 174.04315185546875
+    },
+    {
+     "samples": 5120000,
+     "episode_reward": 173.5067901611328
+    },
+    {
+     "samples": 5222400,
+     "episode_reward": 172.44154357910156
+    },
+    {
+     "samples": 5324800,
+     "episode_reward": 172.9219970703125
+    },
+    {
+     "samples": 5427200,
+     "episode_reward": 171.87245178222656
+    },
+    {
+     "samples": 5529600,
+     "episode_reward": 172.72650146484375
+    },
+    {
+     "samples": 5632000,
+     "episode_reward": 175.21009826660156
+    },
+    {
+     "samples": 5734400,
+     "episode_reward": 174.81146240234375
+    },
+    {
+     "samples": 5836800,
+     "episode_reward": 174.24832153320312
+    },
+    {
+     "samples": 5939200,
+     "episode_reward": 171.2266082763672
+    },
+    {
+     "samples": 6041600,
+     "episode_reward": 175.4049835205078
+    },
+    {
+     "samples": 6144000,
+     "episode_reward": 176.68751525878906
+    },
+    {
+     "samples": 6246400,
+     "episode_reward": 172.274658203125
+    },
+    {
+     "samples": 6348800,
+     "episode_reward": 173.6034698486328
+    },
+    {
+     "samples": 6451200,
+     "episode_reward": 176.60565185546875
+    },
+    {
+     "samples": 6553600,
+     "episode_reward": 175.05758666992188
+    },
+    {
+     "samples": 6656000,
+     "episode_reward": 174.56988525390625
+    },
+    {
+     "samples": 6758400,
+     "episode_reward": 172.7998809814453
+    },
+    {
+     "samples": 6860800,
+     "episode_reward": 173.80613708496094
+    },
+    {
+     "samples": 6963200,
+     "episode_reward": 174.9069061279297
+    },
+    {
+     "samples": 7065600,
+     "episode_reward": 172.2567138671875
+    },
+    {
+     "samples": 7168000,
+     "episode_reward": 177.75132751464844
+    },
+    {
+     "samples": 7270400,
+     "episode_reward": 174.42161560058594
+    },
+    {
+     "samples": 7372800,
+     "episode_reward": 174.99623107910156
+    },
+    {
+     "samples": 7475200,
+     "episode_reward": 174.12191772460938
+    },
+    {
+     "samples": 7577600,
+     "episode_reward": 176.14590454101562
+    },
+    {
+     "samples": 7680000,
+     "episode_reward": 175.12107849121094
+    },
+    {
+     "samples": 7782400,
+     "episode_reward": 175.03289794921875
+    },
+    {
+     "samples": 7884800,
+     "episode_reward": 175.81089782714844
+    },
+    {
+     "samples": 7987200,
+     "episode_reward": 174.85128784179688
+    },
+    {
+     "samples": 8089600,
+     "episode_reward": 175.23973083496094
+    },
+    {
+     "samples": 8192000,
+     "episode_reward": 176.9908447265625
+    },
+    {
+     "samples": 8294400,
+     "episode_reward": 173.17140197753906
+    },
+    {
+     "samples": 8396800,
+     "episode_reward": 176.50027465820312
+    },
+    {
+     "samples": 8499200,
+     "episode_reward": 175.32943725585938
+    },
+    {
+     "samples": 8601600,
+     "episode_reward": 174.19769287109375
+    },
+    {
+     "samples": 8704000,
+     "episode_reward": 175.94921875
+    },
+    {
+     "samples": 8806400,
+     "episode_reward": 177.15097045898438
+    },
+    {
+     "samples": 8908800,
+     "episode_reward": 174.5203399658203
+    },
+    {
+     "samples": 9011200,
+     "episode_reward": 176.62718200683594
+    },
+    {
+     "samples": 9113600,
+     "episode_reward": 175.334228515625
+    },
+    {
+     "samples": 9216000,
+     "episode_reward": 176.26295471191406
+    },
+    {
+     "samples": 9318400,
+     "episode_reward": 177.73435974121094
+    },
+    {
+     "samples": 9420800,
+     "episode_reward": 177.87615966796875
+    },
+    {
+     "samples": 9523200,
+     "episode_reward": 176.23544311523438
+    },
+    {
+     "samples": 9625600,
+     "episode_reward": 176.47918701171875
+    },
+    {
+     "samples": 9728000,
+     "episode_reward": 177.3189239501953
+    },
+    {
+     "samples": 9830400,
+     "episode_reward": 175.66773986816406
+    },
+    {
+     "samples": 9932800,
+     "episode_reward": 174.61407470703125
+    },
+    {
+     "samples": 10035200,
+     "episode_reward": 176.05894470214844
+    },
+    {
+     "samples": 10137600,
+     "episode_reward": 177.83108520507812
+    },
+    {
+     "samples": 10240000,
+     "episode_reward": 172.70022583007812
+    },
+    {
+     "samples": 10342400,
+     "episode_reward": 174.36508178710938
+    },
+    {
+     "samples": 10444800,
+     "episode_reward": 177.29754638671875
+    },
+    {
+     "samples": 10547200,
+     "episode_reward": 176.83824157714844
+    },
+    {
+     "samples": 10649600,
+     "episode_reward": 176.16839599609375
+    },
+    {
+     "samples": 10752000,
+     "episode_reward": 176.66990661621094
+    },
+    {
+     "samples": 10854400,
+     "episode_reward": 177.73373413085938
+    },
+    {
+     "samples": 10956800,
+     "episode_reward": 175.8552703857422
+    },
+    {
+     "samples": 11059200,
+     "episode_reward": 176.97813415527344
+    },
+    {
+     "samples": 11161600,
+     "episode_reward": 177.27227783203125
+    },
+    {
+     "samples": 11264000,
+     "episode_reward": 173.87216186523438
+    },
+    {
+     "samples": 11366400,
+     "episode_reward": 174.48394775390625
+    },
+    {
+     "samples": 11468800,
+     "episode_reward": 176.9591827392578
+    },
+    {
+     "samples": 11571200,
+     "episode_reward": 177.73890686035156
+    },
+    {
+     "samples": 11673600,
+     "episode_reward": 175.74691772460938
+    },
+    {
+     "samples": 11776000,
+     "episode_reward": 176.75917053222656
+    },
+    {
+     "samples": 11878400,
+     "episode_reward": 176.83642578125
+    },
+    {
+     "samples": 11980800,
+     "episode_reward": 176.25755310058594
+    },
+    {
+     "samples": 12083200,
+     "episode_reward": 177.75144958496094
+    },
+    {
+     "samples": 12185600,
+     "episode_reward": 176.69497680664062
+    },
+    {
+     "samples": 12288000,
+     "episode_reward": 175.64752197265625
+    },
+    {
+     "samples": 12390400,
+     "episode_reward": 176.634033203125
+    },
+    {
+     "samples": 12492800,
+     "episode_reward": 178.16465759277344
+    },
+    {
+     "samples": 12595200,
+     "episode_reward": 176.8724365234375
+    },
+    {
+     "samples": 12697600,
+     "episode_reward": 176.84344482421875
+    },
+    {
+     "samples": 12800000,
+     "episode_reward": 174.7492218017578
+    },
+    {
+     "samples": 12902400,
+     "episode_reward": 177.85887145996094
+    },
+    {
+     "samples": 13004800,
+     "episode_reward": 179.2144317626953
+    },
+    {
+     "samples": 13107200,
+     "episode_reward": 178.28640747070312
+    },
+    {
+     "samples": 13209600,
+     "episode_reward": 175.65904235839844
+    },
+    {
+     "samples": 13312000,
+     "episode_reward": 177.86709594726562
+    },
+    {
+     "samples": 13414400,
+     "episode_reward": 178.8152618408203
+    },
+    {
+     "samples": 13516800,
+     "episode_reward": 178.54710388183594
+    },
+    {
+     "samples": 13619200,
+     "episode_reward": 177.69595336914062
+    },
+    {
+     "samples": 13721600,
+     "episode_reward": 177.83303833007812
+    },
+    {
+     "samples": 13824000,
+     "episode_reward": 176.9530487060547
+    },
+    {
+     "samples": 13926400,
+     "episode_reward": 177.65248107910156
+    },
+    {
+     "samples": 14028800,
+     "episode_reward": 178.17881774902344
+    },
+    {
+     "samples": 14131200,
+     "episode_reward": 173.9208984375
+    },
+    {
+     "samples": 14233600,
+     "episode_reward": 177.7608642578125
+    },
+    {
+     "samples": 14336000,
+     "episode_reward": 175.57994079589844
+    },
+    {
+     "samples": 14438400,
+     "episode_reward": 178.66603088378906
+    },
+    {
+     "samples": 14540800,
+     "episode_reward": 176.45204162597656
+    },
+    {
+     "samples": 14643200,
+     "episode_reward": 176.41848754882812
+    },
+    {
+     "samples": 14745600,
+     "episode_reward": 178.40721130371094
+    },
+    {
+     "samples": 14848000,
+     "episode_reward": 180.2367706298828
+    },
+    {
+     "samples": 14950400,
+     "episode_reward": 177.85472106933594
+    },
+    {
+     "samples": 15052800,
+     "episode_reward": 179.92601013183594
+    },
+    {
+     "samples": 15155200,
+     "episode_reward": 175.82723999023438
+    },
+    {
+     "samples": 15257600,
+     "episode_reward": 176.69058227539062
+    },
+    {
+     "samples": 15360000,
+     "episode_reward": 175.3537139892578
+    },
+    {
+     "samples": 15462400,
+     "episode_reward": 177.9151153564453
+    },
+    {
+     "samples": 15564800,
+     "episode_reward": 175.59617614746094
+    },
+    {
+     "samples": 15667200,
+     "episode_reward": 177.4425048828125
+    },
+    {
+     "samples": 15769600,
+     "episode_reward": 176.22357177734375
+    },
+    {
+     "samples": 15872000,
+     "episode_reward": 174.95718383789062
+    },
+    {
+     "samples": 15974400,
+     "episode_reward": 177.1915740966797
+    },
+    {
+     "samples": 16076800,
+     "episode_reward": 173.89691162109375
+    },
+    {
+     "samples": 16179200,
+     "episode_reward": 173.05555725097656
+    },
+    {
+     "samples": 16281600,
+     "episode_reward": 176.11676025390625
+    },
+    {
+     "samples": 16384000,
+     "episode_reward": 176.6509246826172
+    },
+    {
+     "samples": 16486400,
+     "episode_reward": 177.3634490966797
+    },
+    {
+     "samples": 16588800,
+     "episode_reward": 180.346435546875
+    },
+    {
+     "samples": 16691200,
+     "episode_reward": 177.42153930664062
+    },
+    {
+     "samples": 16793600,
+     "episode_reward": 175.43484497070312
+    },
+    {
+     "samples": 16896000,
+     "episode_reward": 174.94174194335938
+    },
+    {
+     "samples": 16998400,
+     "episode_reward": 178.2706298828125
+    },
+    {
+     "samples": 17100800,
+     "episode_reward": 177.57264709472656
+    },
+    {
+     "samples": 17203200,
+     "episode_reward": 175.02682495117188
+    },
+    {
+     "samples": 17305600,
+     "episode_reward": 176.53257751464844
+    },
+    {
+     "samples": 17408000,
+     "episode_reward": 175.30653381347656
+    },
+    {
+     "samples": 17510400,
+     "episode_reward": 176.9012908935547
+    },
+    {
+     "samples": 17612800,
+     "episode_reward": 175.04225158691406
+    },
+    {
+     "samples": 17715200,
+     "episode_reward": 178.9159698486328
+    },
+    {
+     "samples": 17817600,
+     "episode_reward": 177.77584838867188
+    },
+    {
+     "samples": 17920000,
+     "episode_reward": 175.47601318359375
+    },
+    {
+     "samples": 18022400,
+     "episode_reward": 177.52037048339844
+    },
+    {
+     "samples": 18124800,
+     "episode_reward": 177.74307250976562
+    },
+    {
+     "samples": 18227200,
+     "episode_reward": 178.45030212402344
+    },
+    {
+     "samples": 18329600,
+     "episode_reward": 176.79022216796875
+    },
+    {
+     "samples": 18432000,
+     "episode_reward": 177.31382751464844
+    },
+    {
+     "samples": 18534400,
+     "episode_reward": 175.90919494628906
+    },
+    {
+     "samples": 18636800,
+     "episode_reward": 176.2338104248047
+    },
+    {
+     "samples": 18739200,
+     "episode_reward": 177.32171630859375
+    },
+    {
+     "samples": 18841600,
+     "episode_reward": 178.39910888671875
+    },
+    {
+     "samples": 18944000,
+     "episode_reward": 178.04295349121094
+    },
+    {
+     "samples": 19046400,
+     "episode_reward": 177.80014038085938
+    },
+    {
+     "samples": 19148800,
+     "episode_reward": 176.9853973388672
+    },
+    {
+     "samples": 19251200,
+     "episode_reward": 178.30421447753906
+    },
+    {
+     "samples": 19353600,
+     "episode_reward": 178.9855499267578
+    },
+    {
+     "samples": 19456000,
+     "episode_reward": 178.4788818359375
+    },
+    {
+     "samples": 19558400,
+     "episode_reward": 176.2104949951172
+    },
+    {
+     "samples": 19660800,
+     "episode_reward": 177.0608673095703
+    },
+    {
+     "samples": 19763200,
+     "episode_reward": 175.39871215820312
+    },
+    {
+     "samples": 19865600,
+     "episode_reward": 177.253173828125
+    },
+    {
+     "samples": 19968000,
+     "episode_reward": 175.86239624023438
+    },
+    {
+     "samples": 20070400,
+     "episode_reward": 176.0524444580078
+    },
+    {
+     "samples": 20172800,
+     "episode_reward": 174.08383178710938
+    },
+    {
+     "samples": 20275200,
+     "episode_reward": 178.17417907714844
+    },
+    {
+     "samples": 20377600,
+     "episode_reward": 173.2558135986328
+    },
+    {
+     "samples": 20480000,
+     "episode_reward": 175.69009399414062
+    }
+   ]
+  }
+ ]
+}

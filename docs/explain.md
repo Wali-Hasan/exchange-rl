@@ -34,15 +34,16 @@ everyone has all of it. Each process sends about $2\frac{K-1}{K}$ times the buff
 
 ## What went wrong, or was weaker than hoped
 - The agent only ties the inventory-skew rule on the toy problem (99.2% each). The rule is nearly optimal there.
-- Scaling is 2.1x on 4 processes, not 4x. Simulation, forward and backward passes all share the same memory and, probably, one matrix unit: four matrix products at once each ran about 2.7x slower.
-- Small messages are much faster on the ring than on Gloo, but the gradient is only 25 KB and communication is a few percent of the time, so training speed barely differs.
+- Scaling is 2.1x on 4 processes, not 4x. Simulation sped up 3.7x; the loss is in the forward pass (1.9x) and backward pass (1.6x). Four matrix products run at once each took about 2.7x longer, so they probably share one matrix unit (not confirmed).
+- Gloo reaches 2.0x against the ring's 2.1x. The speedup comes from using more processes, not from the ring.
+- Small messages are much faster on the ring than on Gloo, but the book policy's gradient is only about 23 KB and communication is a few percent of the time, so training speed barely differs.
 - Two memory and thread checkers do not work on this Mac.
 
 ## Questions to expect
 - **Why not use Gloo?** To understand it and measure it. At large sizes they are about equal, which is the honest result.
 - **How do you know 4 processes compute the same thing as 1?** Same seeds per environment slot, global averages, and a test comparing gradients and parameters.
-- **What happens if a process dies mid-reduce?** The others get an exception after a timeout instead of hanging. There is a test that kills one.
-- **Why is the book agent better than the rule?** It can use queue position, recent flow and time left, which the rule ignores. The gain is modest.
+- **What happens if a process dies mid-reduce?** A killed process closes its connection, so the others get an exception at once. A stuck process is caught by a timeout. There is a test that kills one.
+- **Why is the book agent better than the rule?** Probably because it sees sizes at the best quotes, imbalance, recent flow and time left, which the rule ignores. That is a guess: no feature was removed to test it. It does not see queue position. The gain is about 5%.
 - **What would you do on a GPU cluster?** Not tested here. Simulation would stay on CPUs, updates would move to GPUs, and the all-reduce would be NCCL.
 
 ## Your part

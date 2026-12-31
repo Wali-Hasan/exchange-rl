@@ -29,8 +29,8 @@ seed 3: sampled 0.9914, greedy 0.9925, 66 s
 seed 4: sampled 0.9927, greedy 0.9939, 43 s
 sampled: mean 0.9915, 95% interval over seeds [0.9906, 0.9925]
 greedy: mean 0.9929, 95% interval over seeds [0.9918, 0.9939]
-wrote /Users/walihasan/Desktop/projects/exchange-rl/results/toy.json
-wrote /Users/walihasan/Desktop/projects/exchange-rl/results/toy_curve.png
+wrote results/toy.json
+wrote results/toy_curve.png
 == train_toy done
 == train_book 15:18:03 load { 3.75 3.92 4.57 }
 symmetric: Quote(bid=0, ask=0, skew=0.0)
@@ -44,7 +44,7 @@ sampled minus symmetric: 41.36 ticks an episode, 95% interval over seeds [40.27,
 sampled minus skewed: 8.84 ticks an episode, 95% interval over seeds [8.26, 9.41]
 greedy minus symmetric: 41.73 ticks an episode, 95% interval over seeds [40.72, 42.73]
 greedy minus skewed: 9.20 ticks an episode, 95% interval over seeds [8.44, 9.96]
-wrote /Users/walihasan/Desktop/projects/exchange-rl/results/book.json
+wrote results/book.json
 == train_book done
 == bench_dist 15:20:56 load { 3.28 3.98 4.50 }
 2 ranks      1,024 B   ring       13.1 us      78 MB/s   gloo       91.3 us      11 MB/s   gloo/ring 6.99

@@ -1,4 +1,4 @@
-# How it works, for an interview
+# How it works
 
 ## One paragraph
 A limit order book in C++ runs many independent markets in parallel. In each, background traders post, cancel and take
@@ -46,5 +46,5 @@ everyone has all of it. Each process sends about $2\frac{K-1}{K}$ times the buff
 - **Why is the book agent better than the rule?** It sees the spread, the imbalance and the sizes at the best quotes, which the rule ignores. A reviewer masked inputs and retrained (not saved in `results/`): without those three the agent only matched the rule, and time and recent flow added nothing measurable. It does not see queue position. The gain is about 5%.
 - **What would you do on a GPU cluster?** Not tested here. Simulation would stay on CPUs, updates would move to GPUs, and the all-reduce would be NCCL.
 
-## Your part
-Built with Claude Code agents. Before an interview, read `include/exrl/book.hpp`, `python/exrl/ppo.py` and `include/exrl/ring.hpp` and be able to walk through each.
+## Where to start
+Built with Claude Code agents. Good places to start reading: `include/exrl/book.hpp`, `python/exrl/ppo.py` and `include/exrl/ring.hpp`.
